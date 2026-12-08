@@ -70,24 +70,32 @@ static PrevReleasesNotesList parsePreviousReleasesNotes(const QByteArray& json)
 
     QJsonParseError err;
     QJsonDocument jsonDoc = QJsonDocument::fromJson(json, &err);
-    if (err.error != QJsonParseError::NoError || !jsonDoc.isObject()) {
+    if (err.error != QJsonParseError::NoError || (!jsonDoc.isObject() && !jsonDoc.isArray())) {
         LOGE() << "failed parse, err: " << err.errorString();
         return result;
     }
 
-    QJsonObject jsonObject = jsonDoc.object();
-
-    if (jsonObject.empty()) {
-        LOGE() << "failed parse, no jsonObject";
-        return result;
+    QJsonArray releases;
+    if (jsonDoc.isArray()) {
+        releases = jsonDoc.array();
+    } else {
+        releases = jsonDoc.object().value("releases").toArray();
     }
 
-    QJsonArray releases = jsonObject.value("releases").toArray();
     for (const QJsonValue& release : releases) {
         QJsonObject releaseObj = release.toObject();
-        std::string version = releaseObj.value("version").toString().toStdString();
-
-        result.push_back({ std::move(version), releaseObj.value("notes").toString().toStdString() });
+        std::string version = releaseObj.value("tag_name").toString().toStdString();
+        if (version.empty()) {
+            version = releaseObj.value("version").toString().toStdString();
+        }
+        std::string notes = releaseObj.value("body").toString().toStdString();
+        if (notes.empty()) {
+            notes = releaseObj.value("notes").toString().toStdString();
+        }
+        if (notes.empty()) {
+            notes = releaseObj.value("bodyMarkdown").toString().toStdString();
+        }
+        result.push_back({ std::move(version), std::move(notes) });
     }
 
     return result;
