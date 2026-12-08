@@ -84,14 +84,14 @@ configure_file(${CMAKE_CURRENT_LIST_DIR}/org.musescore.MuseScore.appdata.xml.in 
 install(FILES ${PROJECT_BINARY_DIR}/ke.co.vivace.nzumari.studio${MUSE_APP_INSTALL_SUFFIX}.appdata.xml DESTINATION share/metainfo)
 
 # Substitute variables within man pages
-set(MAN_NAME mscore)
-set(MAN_ALIAS musescore)
+set(MAN_NAME nzumari-studio)
+set(MAN_ALIAS nzumari)
 set(MAN_EXTENSION .1)
 set(MAN_FULL_NAME ${MAN_NAME}${MUSE_APP_INSTALL_SUFFIX}${MAN_EXTENSION})
 set(MAN_FULL_ALIAS ${MAN_ALIAS}${MUSE_APP_INSTALL_SUFFIX}${MAN_EXTENSION})
 set(MAN_TARGET ${CMAKE_CURRENT_LIST_DIR}/${MAN_NAME}${MAN_EXTENSION}.in)
 set(MAN_BUILD ${PROJECT_BINARY_DIR}/${MAN_FULL_NAME})
-string(TOUPPER "mscore${MUSE_APP_INSTALL_SUFFIX}" MAN_MSCORE_UPPER) # Command name shown in uppercase in man pages by convention
+string(TOUPPER "nzumari-studio${MUSE_APP_INSTALL_SUFFIX}" MAN_NZUMARI_UPPER) # Command name shown in uppercase in man pages by convention
 configure_file(${MAN_TARGET} ${MAN_BUILD})
 
 # Compress man pages if gzip is installed (don't on OpenBSD)
@@ -131,8 +131,8 @@ endif(GZIP_EXECUTABLE AND NOT CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
 # Install man pages in either compressed or uncompressed form
 install(FILES ${MAN_BUILD} DESTINATION share/man/man1 COMPONENT doc)
 
-# Create symlink alias for man pages so `man musescore` = `man mscore`
-install(CODE "message(STATUS \"Creating symlink ${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_ALIAS} -> ${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_NAME}\")
+# Create the Nzumari Studio manual alias
+install(CODE "message(STATUS \"Creating Nzumari manual alias ${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_ALIAS} -> ${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_NAME}\")
               execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_NAME}\" \"${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_ALIAS}\")" 
         COMPONENT doc)
 
