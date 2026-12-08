@@ -416,12 +416,10 @@ Ret ProjectActionsController::doFinishOpenProject()
 {
     extensionsProvider()->performPointAsync(EXEC_ONPOST_PROJECT_OPENED);
 
-    //! Show MuseSounds / MuseSampler update if need
+    //! Check the optional MuseSampler integration for updates if needed
     auto showUpdateNotification = [=]() {
         QTimer::singleShot(1000, [this]() {
-            if (museSoundsCheckUpdateScenario()->hasUpdate()) {
-                museSoundsCheckUpdateScenario()->showUpdate();
-            } else if (!museSamplerCheckStatusScenario()->alreadyChecked()) {
+            if (!museSamplerCheckStatusScenario()->alreadyChecked()) {
                 museSamplerCheckStatusScenario()->checkAndShowStatusIfNeed();
             }
         });
