@@ -60,10 +60,10 @@ const UiActionList ApplicationUiActions::m_actions = {
              TranslatableString("action", "Full screen"),
              Checkable::Yes
              ),
-    UiAction("about-musescore",
+    UiAction("about-nzumari",
              mu::context::UiCtxAny,
              mu::context::CTX_ANY,
-             TranslatableString("action", "&About MuseScore Studio…")
+             TranslatableString("action", "&About Nzumari Studio…")
              ),
     UiAction("about-qt",
              mu::context::UiCtxAny,
@@ -78,13 +78,13 @@ const UiActionList ApplicationUiActions::m_actions = {
     UiAction("online-handbook",
              mu::context::UiCtxAny,
              mu::context::CTX_ANY,
-             TranslatableString("action", "Online &handbook"),
-             TranslatableString("action", "Open online handbook")
+             TranslatableString("action", "Nzumari &website"),
+             TranslatableString("action", "Open Nzumari website")
              ),
     UiAction("ask-help",
              mu::context::UiCtxAny,
              mu::context::CTX_ANY,
-             TranslatableString("action", "As&k for help")
+             TranslatableString("action", "Contact Nzumari &support")
              ),
     UiAction("accessibility-statement",
              mu::context::UiCtxAny,
