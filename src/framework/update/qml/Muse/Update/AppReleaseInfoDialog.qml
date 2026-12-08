@@ -78,7 +78,7 @@ StyledDialogView {
             StyledTextLabel {
                 id: releaseTitleLabel
 
-                text: qsTrc("update", "A new version of MuseScore Studio is available!")
+                text: qsTrc("update", "A new version of Nzumari Studio is available!")
                 font: ui.theme.headerBoldFont
             }
 

@@ -132,7 +132,7 @@ Promise<Ret> AppUpdateScenario::processUpdateError(int errorCode)
 
 Promise<IInteractive::Result> AppUpdateScenario::showNoUpdateMsg()
 {
-    const QString str = muse::qtrc("update", "You already have the latest version of MuseScore Studio. "
+    const QString str = muse::qtrc("update", "You already have the latest version of Nzumari Studio. "
                                              "Please visit <a href=\"%1\">MuseScore.org</a> for news on what’s coming next.")
                         .arg(QString::fromStdString(configuration()->museScoreUrl()));
 
@@ -188,8 +188,8 @@ Promise<Ret> AppUpdateScenario::downloadRelease()
 
 Promise<Ret> AppUpdateScenario::askToCloseAppAndCompleteInstall(const io::path_t& installerPath)
 {
-    const std::string info = muse::trc("update", "MuseScore Studio needs to close to complete the installation. "
-                                                 "If you have any unsaved changes, you will be prompted to save them before MuseScore Studio closes.");
+    const std::string info = muse::trc("update", "Nzumari Studio needs to close to complete the installation. "
+                                                 "If you have any unsaved changes, you will be prompted to save them before Nzumari Studio closes.");
     const int closeBtn = int(IInteractive::Button::CustomButton) + 1;
     const IInteractive::ButtonDatas buttons = {
         interactive()->buttonData(IInteractive::Button::Cancel),
