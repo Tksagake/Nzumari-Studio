@@ -83,7 +83,7 @@ StyledDialogView {
 
                 StyledTextLabel {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: qsTrc("appshell/about", "Version:") + " " + aboutModel.museScoreVersion()
+                    text: qsTrc("appshell/about", "Nzumari Studio version:") + " " + aboutModel.museScoreVersion()
                     font: ui.theme.bodyBoldFont
                 }
 
@@ -109,31 +109,16 @@ StyledDialogView {
 
             StyledTextLabel {
                 Layout.fillWidth: true
-                text: {
-                    let museScoreUrl = aboutModel.museScoreUrl()
-
-                    //: %1 will be a link to the MuseScore website
-                    let line1 = qsTrc("appshell/about", "Visit %1 for new versions and more information.")
-                                .arg(`<a href="${museScoreUrl.url}">${museScoreUrl.displayName}</a>`)
-
-                    let line2 = qsTrc("appshell/about", "Get <a href=\"%1\">help</a> with the program or <a href=\"%2\">contribute</a> to its development.")
-                                .arg(aboutModel.museScoreForumUrl().url)
-                                .arg(aboutModel.museScoreContributionUrl().url)
-
-                    return line1 + "<br>" + line2
-                }
+                text: qsTrc("appshell/about", "Visit <a href=\"https://nzumari.vivaceke.co.ke\">Nzumari</a> for product information, or contact <a href=\"mailto:nzumari@vivaceke.co.ke\">Vivace support</a>.")
                 wrapMode: Text.WordWrap
                 maximumLineCount: 3
             }
 
             StyledTextLabel {
                 Layout.fillWidth: true
-
-                text: qsTrc("appshell/about", "For privacy information, see our <a href=\"%1\">privacy policy</a>.")
-                      .arg(aboutModel.museScorePrivacyPolicyUrl().url)
-
+                text: qsTrc("appshell/about", "Source code and issue tracking are available on <a href=\"https://github.com/Tksagake/Nzumari-Studio\">GitHub</a>.")
                 wrapMode: Text.WordWrap
-                maximumLineCount: 3
+                maximumLineCount: 2
             }
 
             StyledTextLabel {
