@@ -15,8 +15,6 @@
 			<string>org.musescore.mscz</string>
 			<key>UTTypeDescription</key>
 			<string>Nzumari Studio Score</string>
-			<key>UTTypeIconFile</key>
-			<string>MsczIcon.icns</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -39,8 +37,6 @@
 			<string>org.musescore.mscx</string>
 			<key>UTTypeDescription</key>
 			<string>Nzumari Studio Score (uncompressed)</string>
-			<key>UTTypeIconFile</key>
-			<string>MscxIcon.icns</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -85,8 +81,6 @@
 			<string>org.musescore.mscz,</string>
 			<key>UTTypeDescription</key>
 			<string>Nzumari Studio Backup Score</string>
-			<key>UTTypeIconFile</key>
-			<string>MsczIcon.icns</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -110,8 +104,6 @@
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Nzumari Studio Score</string>
-			<key>CFBundleTypeIconFile</key>
-			<string>MsczIcon.icns</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.musescore.mscz</string>
@@ -130,8 +122,6 @@
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Nzumari Studio Score (uncompressed)</string>
-			<key>CFBundleTypeIconFile</key>
-			<string>MscxIcon.icns</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.musescore.mscx</string>
@@ -168,8 +158,6 @@
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Nzumari Studio Backup Score</string>
-			<key>CFBundleTypeIconFile</key>
-			<string>MsczIcon.icns</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.musescore.mscz,</string>
@@ -188,8 +176,6 @@
 		<dict>
 			<key>CFBundleTypeName</key>
 			<string>Nzumari Studio Uncompressed Backup Score</string>
-			<key>CFBundleTypeIconFile</key>
-			<string>MscxIcon.icns</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.musescore.mscx,</string>
