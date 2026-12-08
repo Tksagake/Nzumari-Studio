@@ -89,7 +89,7 @@ set(MAN_ALIAS nzumari)
 set(MAN_EXTENSION .1)
 set(MAN_FULL_NAME ${MAN_NAME}${MUSE_APP_INSTALL_SUFFIX}${MAN_EXTENSION})
 set(MAN_FULL_ALIAS ${MAN_ALIAS}${MUSE_APP_INSTALL_SUFFIX}${MAN_EXTENSION})
-set(MAN_TARGET ${CMAKE_CURRENT_LIST_DIR}/${MAN_NAME}${MAN_EXTENSION}.in)
+set(MAN_TARGET ${CMAKE_CURRENT_LIST_DIR}/mscore.1.in)
 set(MAN_BUILD ${PROJECT_BINARY_DIR}/${MAN_FULL_NAME})
 string(TOUPPER "nzumari-studio${MUSE_APP_INSTALL_SUFFIX}" MAN_NZUMARI_UPPER) # Command name shown in uppercase in man pages by convention
 configure_file(${MAN_TARGET} ${MAN_BUILD})
@@ -136,7 +136,7 @@ install(CODE "message(STATUS \"Creating Nzumari manual alias ${CMAKE_INSTALL_PRE
               execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink \"${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_NAME}\" \"${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_ALIAS}\")" 
         COMPONENT doc)
 
-# Add .MSCZ, .MSCX and .MSCS to MIME database (informs system that filetypes .MSCZ, .MSCX and .MSCS are MuseScore files)
+# Add .MSCZ, .MSCX and .MSCS to MIME database (informs system that filetypes .MSCZ, .MSCX and .MSCS are Nzumari Studio score files)
 configure_file(${CMAKE_CURRENT_LIST_DIR}/musescore.xml.in musescore${MUSE_APP_INSTALL_SUFFIX}.xml)
 install(FILES ${PROJECT_BINARY_DIR}/musescore${MUSE_APP_INSTALL_SUFFIX}.xml DESTINATION share/mime/packages COMPONENT doc)
 
