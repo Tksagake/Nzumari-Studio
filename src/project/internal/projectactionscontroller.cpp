@@ -137,10 +137,9 @@ bool ProjectActionsController::canReceiveAction(const ActionCode& code) const
         return muse::contains(DONT_REQUIRE_OPEN_PROJECT, code);
     }
 
-    if (m_isProjectUploading) {
-        if (code == "file-save-to-cloud" || code == "file-publish") {
-            return false;
-        }
+    // Do not expose upstream cloud publishing actions until Nzumari Cloud exists.
+    if (code == "file-save-to-cloud" || code == "file-publish") {
+        return false;
     }
 
     if (interactive()->currentUri().val == NOTATION_REVIEW_PAGE_URI) {
@@ -1931,7 +1930,7 @@ async::Promise<io::path_t> ProjectActionsController::selectScoreOpeningFile() co
                                       muse::trc("project", "Power Tab Editor files (experimental)") + " (*.ptb)",
                                       muse::trc("project", "MEI files") + " (*.mei)",
                                       muse::trc("project", "TablEdit files (experimental)") + " (*.tef)",
-                                      muse::trc("project", "Uncompressed MuseScore folders (experimental)") + " (*.mscx)",
+                                      muse::trc("project", "Uncompressed Nzumari Studio folders (experimental)") + " (*.mscx)",
                                       muse::trc("project", "Nzumari Studio developer files") + " (*.mscs)",
                                       muse::trc("project", "Nzumari Studio backup files") + " (*.mscz~)" };
 
