@@ -110,8 +110,8 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
     muse::io::path_t defaultPath = configuration()->defaultSavingFilePath(project, filenameAddition);
 
     std::vector<std::string> filter {
-        muse::trc("project", "MuseScore file") + " (*.mscz)",
-        muse::trc("project", "Uncompressed MuseScore folder (experimental)")
+        muse::trc("project", "Nzumari Studio score file") + " (*.mscz)",
+        muse::trc("project", "Uncompressed Nzumari Studio folder (experimental)")
 #ifdef Q_OS_MAC
         + " (*)"
 #else
@@ -140,13 +140,8 @@ RetVal<muse::io::path_t> OpenSaveProjectScenario::askLocalPath(INotationProjectP
 
 RetVal<SaveLocationType> OpenSaveProjectScenario::saveLocationType() const
 {
-    bool shouldAsk = configuration()->shouldAskSaveLocationType();
-    SaveLocationType lastUsed = configuration()->lastUsedSaveLocationType();
-    if (!shouldAsk && lastUsed != SaveLocationType::Undefined) {
-        return RetVal<SaveLocationType>::make_ok(lastUsed);
-    }
-
-    return askSaveLocationType();
+    // Nzumari Studio currently saves locally; Nzumari Cloud is not available yet.
+    return RetVal<SaveLocationType>::make_ok(SaveLocationType::Local);
 }
 
 RetVal<SaveLocationType> OpenSaveProjectScenario::askSaveLocationType() const
