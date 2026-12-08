@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>@Variables_substituted_by_CMAKE_on_installation@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
 
-    <!-- MuseScore documents -->
+    <!-- Nzumari Studio documents; MIME identifiers retain MuseScore compatibility. -->
 
     <mime-type type="application/x-musescore">
         <comment>Nzumari Studio Score</comment>
@@ -53,7 +53,7 @@
         <comment>Nzumari Studio legacy score URL protocol</comment>
     </mime-type>
 
-    <!-- MuseScore internal formats -->
+    <!-- Nzumari Studio compatible internal score formats. -->
 
     <mime-type type="application/x-musescore.drumset+xml">
         <comment>Nzumari Studio drumset</comment>
