@@ -85,7 +85,7 @@ FocusScope {
 
         anchors.fill: parent
 
-        color: ui.theme.backgroundSecondaryColor
+        color: ui.theme.backgroundPrimaryColor
     }
 
     RowLayout {
@@ -106,7 +106,7 @@ FocusScope {
             enabled: topLayout.enabled && topLayout.visible
             section: navSec
             order: 1
-            accessible.name: qsTrc("project", "Scores")
+            accessible.name: qsTrc("project", "Your compositions")
         }
 
         StyledTextLabel {
@@ -172,7 +172,7 @@ FocusScope {
             }
 
             StyledTabButton {
-                text: qsTrc("project", "New & recent")
+                text: qsTrc("project", "Recent work")
 
                 navigation.name: "NewAndRecent"
                 navigation.panel: navTabPanel
@@ -180,7 +180,7 @@ FocusScope {
             }
 
             StyledTabButton {
-                text: qsTrc("project", "My online scores")
+                text: qsTrc("project", "Online score manager")
 
                 navigation.name: "MyOnlineScores"
                 navigation.panel: navTabPanel
@@ -377,7 +377,7 @@ FocusScope {
             navigation.column: 1
 
             minWidth: 216
-            text: qsTrc("project", "Score manager (online)")
+            text: qsTrc("project", "Open online score manager")
 
             onClicked: {
                 scoresPageModel.openScoreManager()
@@ -397,7 +397,7 @@ FocusScope {
                 navigation.column: 2
 
                 accentButton: true
-                text: qsTrc("project", "New")
+                text: qsTrc("project", "New composition")
 
                 onClicked: {
                     scoresPageModel.createNewScore()
