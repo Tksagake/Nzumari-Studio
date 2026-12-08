@@ -5,7 +5,7 @@
  * MuseScore Studio
  * Music Composition & Notation
  *
- * Copyright (C) 2021 MuseScore Limited and others
+ * Copyright (C) 2021 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -904,10 +904,10 @@ QString PaletteProvider::getPaletteFilename(bool open, const QString& name) cons
 #endif
     if (open) {
         title  = muse::trc("palette", "Load palette");
-        filter = { muse::trc("palette", "MuseScore Studio palette") + " (*.mpal)" };
+        filter = { muse::trc("palette", "Nzumari Studio palette") + " (*.mpal)" };
     } else {
         title  = muse::trc("palette", "Save palette");
-        filter = { muse::trc("palette", "MuseScore Studio palette") + " (*.mpal)" };
+        filter = { muse::trc("palette", "Nzumari Studio palette") + " (*.mpal)" };
     }
 
     QFileInfo myPalettes(wd);

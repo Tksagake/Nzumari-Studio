@@ -5,7 +5,7 @@
  * MuseScore
  * Music Composition & Notation
  *
- * Copyright (C) 2021 MuseScore Limited and others
+ * Copyright (C) 2021 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -34,7 +34,7 @@ using namespace muse::ui;
 
 static std::vector<std::string> shortcutsFileFilter()
 {
-    return { muse::trc("shortcuts", "MuseScore Studio shortcuts file") + " (*.xml)" };
+    return { muse::trc("shortcuts", "Nzumari Studio shortcuts file") + " (*.xml)" };
 }
 
 ShortcutsModel::ShortcutsModel(QObject* parent)
