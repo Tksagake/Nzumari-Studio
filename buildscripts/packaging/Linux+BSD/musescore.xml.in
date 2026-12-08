@@ -4,14 +4,14 @@
     <!-- MuseScore documents -->
 
     <mime-type type="application/x-musescore">
-        <comment>MuseScore File</comment>
+        <comment>Nzumari Studio Score</comment>
         <glob pattern="*.mscz"/>
         <sub-class-of type="application/zip"/>
         <icon name="application-x-musescore@MUSE_APP_INSTALL_SUFFIX@"/>
     </mime-type>
 
     <mime-type type="application/x-musescore+xml">
-        <comment>MuseScore Uncompressed File</comment>
+        <comment>Nzumari Studio Score (uncompressed)</comment>
         <glob pattern="*.mscx"/>
         <sub-class-of type="application/xml"/>
         <root-XML namespaceURI="" localName="museScore"/>
@@ -26,7 +26,7 @@
     </mime-type>
 
     <mime-type type="application/x-musescore+xml">
-        <comment>MuseScore Uncompressed File</comment>
+        <comment>Nzumari Studio Score (uncompressed)</comment>
         <glob pattern="*.mscsx"/>
         <sub-class-of type="application/xml"/>
         <root-XML namespaceURI="" localName="museScore"/>
@@ -41,22 +41,22 @@
     </mime-type>
 
     <mime-type type="application/x-musescore">
-        <comment>MuseScore compressed backup score</comment>
+        <comment>Nzumari Studio backup score</comment>
         <glob pattern="*.mscz~"/>
         <sub-class-of type="application/zip"/>
         <icon name="application-x-musescore@MUSE_APP_INSTALL_SUFFIX@"/>
     </mime-type>
 
-    <!-- MuseScore URL Protocol -->
+    <!-- Nzumari Studio legacy score URL protocol -->
 
     <mime-type type="x-scheme-handler/musescore">
-        <comment>MuseScore URL Protocol</comment>
+        <comment>Nzumari Studio legacy score URL protocol</comment>
     </mime-type>
 
     <!-- MuseScore internal formats -->
 
     <mime-type type="application/x-musescore.drumset+xml">
-        <comment>MuseScore drumset</comment>
+        <comment>Nzumari Studio drumset</comment>
         <glob pattern="*.drm"/>
         <sub-class-of type="application/xml"/>
         <root-XML namespaceURI="" localName="museScore"/>
@@ -70,13 +70,13 @@
     </mime-type>
 
     <mime-type type="application/x-musescore.palette">
-        <comment>MuseScore palette</comment>
+        <comment>Nzumari Studio palette</comment>
         <glob pattern="*.mpal"/>
         <sub-class-of type="application/zip"/>
     </mime-type>
 
     <mime-type type="application/x-musescore.style+xml">
-        <comment>MuseScore style</comment>
+        <comment>Nzumari Studio style</comment>
         <glob pattern="*.mss"/>
         <sub-class-of type="application/xml"/>
         <root-XML namespaceURI="" localName="museScore"/>
@@ -121,7 +121,7 @@
     </mime-type>
 
     <!--
-        Specialist file formats that MuseScore can import or export
+        Specialist file formats that Nzumari Studio can import or export
 
         If the format doesn't have a MIME type yet then you need to invent
         one (e.g. "application/x-newtype"). This enables us to reference the
