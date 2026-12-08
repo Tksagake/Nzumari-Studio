@@ -51,6 +51,8 @@ if (OS_IS_WIN)
         VERBATIM
     )
 
+    add_custom_target(nzumari_windows_icon DEPENDS ${NZUMARI_WINDOWS_ICON_FILE})
+
     set(WINDOWS_ICONS_RC "${PROJECT_BINARY_DIR}/nzumari_windows_icons.rc")
     file(WRITE "${WINDOWS_ICONS_RC}"
         "IDI_ICON1 ICON DISCARDABLE \"${NZUMARI_WINDOWS_ICON_FILE}\"\\n"
@@ -260,6 +262,10 @@ qt_add_executable(MuseScoreStudio
     ${MSCORE_APPEND_SRC}
     ${APP_SRC}
 )
+
+if (OS_IS_WIN)
+    add_dependencies(MuseScoreStudio nzumari_windows_icon)
+endif()
 
 ###########################################
 # Setting target properties
