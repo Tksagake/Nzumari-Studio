@@ -5,7 +5,7 @@
  * MuseScore Studio
  * Music Composition & Notation
  *
- * Copyright (C) 2026 MuseScore Limited and others
+ * Copyright (C) 2026 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -29,11 +29,12 @@ CheckBox {
 
     property string termsOfUseUrl: ""
 
-    readonly property string termsOfUseText: qsTrc("project/convert", "Terms of Use")
+    readonly property string termsOfUseText: qsTrc("project/convert", "Contact Nzumari support")
 
-    //: %1 is the "Terms of Use" link
+    //: %1 is the "Contact Nzumari support" link
     readonly property string agreementText: qsTrc("project/convert",
-                                                  "I agree to the %1 and confirm my use doesn’t infringe anyone’s copyright or other rights.")
+                                                  "I confirm my use doesn’t infringe anyone’s copyright or other rights. "
+                                                  "For assistance, contact %1.")
 
     text: root.agreementText.arg("<a href=\"" + root.termsOfUseUrl + "\">" + root.termsOfUseText + "</a>")
 

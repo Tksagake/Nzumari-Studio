@@ -1348,10 +1348,6 @@ Ret ProjectActionsController::uploadProject(const CloudProjectInfo& info, const 
             uploadAudioToMuseScoreCom(audio, newSourceUrl, editUrl, isFirstSave, publishMode);
         } else {
             onProjectSuccessfullyUploaded(editUrl, isFirstSave);
-
-            if (publishMode && (configuration()->alsoShareAudioCom() || configuration()->showAlsoShareAudioComDialog())) {
-                alsoShareAudioCom(audio);
-            }
         }
     });
 
@@ -1384,9 +1380,7 @@ void ProjectActionsController::uploadAudioToMuseScoreCom(const AudioFile& audio,
         m_uploadingAudioProgress->progressChanged().disconnect(this);
         m_uploadingAudioProgress->finished().disconnect(this);
 
-        if (publishMode && (configuration()->alsoShareAudioCom() || configuration()->showAlsoShareAudioComDialog())) {
-            alsoShareAudioCom(audio);
-        }
+        onProjectSuccessfullyUploaded(urlToOpen, isFirstSave);
     });
 }
 
@@ -1403,31 +1397,9 @@ void ProjectActionsController::onProjectSuccessfullyUploaded(const QUrl& urlToOp
 
     QUrl scoreManagerUrl = this->scoreManagerUrl();
 
-    if (configuration()->openDetailedProjectUploadedDialog()) {
-        UriQuery query("musescore://project/upload/success");
-        query.addParam("scoreManagerUrl", Val(scoreManagerUrl.toString()));
-        interactive()->open(query);
-        configuration()->setOpenDetailedProjectUploadedDialog(false);
-        return;
-    }
-
     if (!isFirstSave) {
         return;
     }
-
-    IInteractive::ButtonData viewOnlineBtn(IInteractive::Button::CustomButton, muse::trc("project/save", "View online"));
-    IInteractive::ButtonData okBtn = interactive()->buttonData(IInteractive::Button::Ok);
-
-    std::string msg = muse::trc("project/save", "All saved changes will now update to the cloud. "
-                                                "This online file is managed by the external MuseScore.com service.");
-
-    interactive()->info(muse::trc("global", "Success!"), msg, { viewOnlineBtn, okBtn },
-                        static_cast<int>(IInteractive::Button::Ok))
-    .onResolve(this, [this, viewOnlineBtn, scoreManagerUrl](const IInteractive::Result& res) {
-        if (res.isButton(viewOnlineBtn.btn)) {
-            interactive()->openUrl(scoreManagerUrl);
-        }
-    });
 }
 
 Ret ProjectActionsController::onProjectUploadFailed(const Ret& ret, const CloudProjectInfo& info, const AudioFile& audio, bool openEditUrl,

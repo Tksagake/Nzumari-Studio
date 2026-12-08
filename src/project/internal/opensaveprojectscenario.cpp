@@ -5,7 +5,7 @@
  * MuseScore Studio
  * Music Composition & Notation
  *
- * Copyright (C) 2022 MuseScore Limited and others
+ * Copyright (C) 2022 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -33,10 +33,7 @@ using namespace mu::project;
 static constexpr int RET_CODE_CHANGE_SAVE_LOCATION_TYPE = 1234;
 
 static const QString MUSESCORE_COM_ERROR_DIALOG_URL(
-    "https://musescore.com/redirect/af?mu_target=https%3A%2F%2Fmusescore.com%2F"
-    "%3Futm_medium%3DReferral%26utm_source%3Dmss%26utm_campaign%3DMU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink"
-    "%26utm_content%3Derror_dialog"
-    "&utm_medium=Referral&utm_source=mss&utm_campaign=MU_WW_REF_MSS_DESKTOP_ALL_261026_crosslink&utm_content=error_dialog");
+    "mailto:nzumari@vivaceke.co.ke");
 
 RetVal<SaveLocation> OpenSaveProjectScenario::askSaveLocation(INotationProjectPtr project, SaveMode mode,
                                                               SaveLocationType preselectedType) const
@@ -520,7 +517,7 @@ void OpenSaveProjectScenario::showCloudOpenError(const Ret& ret) const
         break;
 
     case int(cloud::Err::NetworkError):
-        message = muse::mtrc("project/cloud", "Could not connect to <a href=\"%1\">MuseScore.com</a>. "
+        message = muse::mtrc("project/cloud", "Could not connect to <a href=\"%1\">Nzumari support</a>. "
                                               "Please check your internet connection or try again later.")
                   .arg(MUSESCORE_COM_ERROR_DIALOG_URL).toStdString();
         break;
@@ -607,12 +604,12 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret, const CloudProje
         break;
 
     case int(cloud::Err::NetworkError):
-        msg = muse::mtrc("project/cloud", "Could not connect to <a href=\"%1\">MuseScore.com</a>. "
+        msg = muse::mtrc("project/cloud", "Could not connect to <a href=\"%1\">Nzumari support</a>. "
                                           "Please check your internet connection or try again later.")
               .arg(MUSESCORE_COM_ERROR_DIALOG_URL).toStdString();
         break;
     default:
-        msg = muse::trc("project/cloud", "Please try again later, or get help for this problem on MuseScore.com.");
+        msg = muse::trc("project/cloud", "Please try again later, or contact Nzumari support.");
         break;
     }
 

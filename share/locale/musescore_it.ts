@@ -10065,7 +10065,7 @@ Questa azione non può essere annullata.</translation>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="141"/>
-        <source>Copyright © 1999-2026 MuseScore Limited and others.
+        <source>Copyright © 1999-2026 Vivace Music Consultancy.
 Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License version 3&lt;/a&gt;.</source>
         <translation>Copyright © 1999-2026 MuseScore Limited e altri.
 Pubblicato sotto la &lt;a href=&quot;%1&quot;&gt;GNU General Public License version 3&lt;/a&gt;.</translation>

@@ -5,7 +5,7 @@
  * MuseScore Studio
  * Music Composition & Notation
  *
- * Copyright (C) 2026 MuseScore Limited and others
+ * Copyright (C) 2026 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -39,9 +39,7 @@ FlatButton {
 
     signal openRequested()
     signal revealInFileBrowserRequested()
-    signal viewOnlineRequested()
     signal removeFromRecentFilesRequested()
-    signal deleteScoreRequested()
 
     function show(position, item) {
         let target = item ? item : root
@@ -80,22 +78,14 @@ FlatButton {
             { id: "open", title: qsTrc("project", "Open") }
         ]
 
-        if (root.isCloud) {
-            result.push({ id: "view-online", title: qsTrc("project", "View online"), icon: IconCode.OPEN_LINK })
-        } else {
-            result.push({ id: "reveal-in-file-browser", title: root.revealInFileBrowserTitle })
-        }
+        result.push({ id: "reveal-in-file-browser", title: root.revealInFileBrowserTitle })
 
-        if (root.showRemoveFromRecentFiles || root.isCloud) {
+        if (root.showRemoveFromRecentFiles) {
             result.push({}) // separator
         }
 
         if (root.showRemoveFromRecentFiles) {
             result.push({ id: "remove-from-recent-files", title: qsTrc("project", "Remove from recent files list") })
-        }
-
-        if (root.isCloud) {
-            result.push({ id: "delete-score", title: qsTrc("project", "Delete score"), icon: IconCode.DELETE_TANK })
         }
 
         return result
@@ -119,17 +109,11 @@ FlatButton {
             case "open":
                 root.openRequested()
                 break
-            case "view-online":
-                root.viewOnlineRequested()
-                break
             case "reveal-in-file-browser":
                 root.revealInFileBrowserRequested()
                 break
             case "remove-from-recent-files":
                 root.removeFromRecentFilesRequested()
-                break
-            case "delete-score":
-                root.deleteScoreRequested()
                 break
             }
         }

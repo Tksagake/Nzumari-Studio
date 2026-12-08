@@ -75,24 +75,6 @@ StyledDialogView {
             }
 
             SaveLocationOption {
-                title: qsTrc("project/save", "To the cloud (free)")
-                description: qsTrc("project/save", "Files are saved privately on your own personal account. \
-You can share drafts with others and publish your finished scores publicly too.")
-                buttonText: qsTrc("project/save", "Save to the cloud")
-
-                imageSource: "images/Cloud.png"
-
-                navigation.panel: optionsNavPanel
-                navigation.column: 1
-                navigation.accessible.name: qsTrc("project/save", "Save to the cloud (free)")
-                navigation.accessible.description: description
-
-                onButtonClicked: {
-                    root.done(SaveLocationType.Cloud)
-                }
-            }
-
-            SaveLocationOption {
                 title: qsTrc("project/save", "On your computer")
                 description: qsTrc("project/save", "If you prefer to save your files on your computer, you can do that here.")
                 buttonText: qsTrc("project/save", "Save to computer")
@@ -100,7 +82,7 @@ You can share drafts with others and publish your finished scores publicly too."
                 imageSource: "images/Laptop.png"
 
                 navigation.panel: optionsNavPanel
-                navigation.column: 2
+                navigation.column: 1
                 navigation.accessible.name: qsTrc("project/save", "Save on your computer")
                 navigation.accessible.description: description
 

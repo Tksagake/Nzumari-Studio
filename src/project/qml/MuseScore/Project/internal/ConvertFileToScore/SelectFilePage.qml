@@ -5,7 +5,7 @@
  * MuseScore Studio
  * Music Composition & Notation
  *
- * Copyright (C) 2026 MuseScore Limited and others
+ * Copyright (C) 2026 Vivace Music Consultancy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -217,7 +217,7 @@ Item {
                     enabled: root.enabled && root.visible
 
                     accessible.role: MUAccessible.Button
-                    accessible.name: qsTrc("project/convert", "Uploading guidelines")
+                    accessible.name: qsTrc("project/convert", "Contact Nzumari support")
                     accessible.visualItem: guidelinesItem
 
                     onTriggered: {
@@ -239,7 +239,7 @@ Item {
 
                         anchors.verticalCenter: parent.verticalCenter
 
-                        text: "<a href=\"" + root.guidelinesUrl + "\">" + qsTrc("project/convert", "Uploading guidelines") + "</a>"
+                        text: "<a href=\"" + root.guidelinesUrl + "\">" + qsTrc("project/convert", "Contact Nzumari support") + "</a>"
                         font: ui.theme.bodyFont
                         horizontalAlignment: Text.AlignLeft
                     }

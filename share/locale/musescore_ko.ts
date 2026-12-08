@@ -10065,9 +10065,9 @@ This action cannot be undone.</source>
     </message>
     <message>
         <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="141"/>
-        <source>Copyright © 1999-2026 MuseScore Limited and others.
+        <source>Copyright © 1999-2026 Vivace Music Consultancy.
 Published under the &lt;a href=&quot;%1&quot;&gt;GNU General Public License version 3&lt;/a&gt;.</source>
-        <translation>Copyright © 1999-2026 MuseScore Limited and others.
+        <translation>Copyright © 1999-2026 Vivace Music Consultancy.
 &lt;a href=&quot;%1&quot;&gt;GNU 일반 공중 사용 허가서 버전 3&lt;/a&gt;에 따라 배포됩니다.</translation>
     </message>
     <message>
