@@ -23,7 +23,9 @@
 
 #include <cmath>
 
+#include <QFont>
 #include <QPainter>
+#include <QSvgRenderer>
 #include <QThread>
 
 #include "global/concurrency/concurrent.h"
