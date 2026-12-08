@@ -27,7 +27,7 @@
 
 using namespace mu::appshell;
 
-static std::vector<QVariantMap> welcomeDialogData()
+static QVariantMap welcomeDialogData()
 {
     QVariantMap welcome;
     welcome.insert("title", muse::qtrc("appshell/welcome", "Welcome to Nzumari Studio"));
@@ -35,7 +35,7 @@ static std::vector<QVariantMap> welcomeDialogData()
                                              "A desktop workspace for composing, arranging, engraving and preparing music. Open a score or start a new composition."));
     welcome.insert("buttonText", muse::qtrc("appshell/welcome", "Start composing"));
 
-    return { welcome };
+    return welcome;
 }
 
 WelcomeDialogModel::WelcomeDialogModel()
@@ -49,77 +49,13 @@ void WelcomeDialogModel::init()
         return;
     }
 
-    m_items = welcomeDialogData();
-
-    m_currentIndex = configuration()->welcomeDialogLastShownIndex();
-    nextItem();
-
-    IF_ASSERT_FAILED(m_currentIndex != muse::nidx) {
-        m_currentIndex = 0;
-    }
-    configuration()->setWelcomeDialogLastShownIndex(static_cast<int>(m_currentIndex));
-
-    emit itemsChanged();
+    m_currentItem = welcomeDialogData();
     emit currentItemChanged();
 }
 
 QVariantMap WelcomeDialogModel::currentItem() const
 {
-    if (m_items.empty()) {
-        return QVariantMap();
-    }
-    return m_items.at(m_currentIndex);
-}
-
-void WelcomeDialogModel::nextItem()
-{
-    IF_ASSERT_FAILED(!m_items.empty()) {
-        return;
-    }
-
-    if (hasNext()) {
-        ++m_currentIndex;
-    } else {
-        // Cycle to first...
-        m_currentIndex = 0;
-    }
-    configuration()->setWelcomeDialogLastShownIndex(static_cast<int>(m_currentIndex));
-
-    emit currentItemChanged();
-}
-
-void WelcomeDialogModel::prevItem()
-{
-    IF_ASSERT_FAILED(!m_items.empty()) {
-        return;
-    }
-
-    if (hasPrev()) {
-        --m_currentIndex;
-    } else {
-        // Cycle to last....
-        m_currentIndex = count() - 1;
-    }
-    configuration()->setWelcomeDialogLastShownIndex(static_cast<int>(m_currentIndex));
-
-    emit currentItemChanged();
-}
-
-void WelcomeDialogModel::openCurrentItem()
-{
-    if (m_items.empty()) {
-        return;
-    }
-
-    const QVariantMap& item = m_items.at(m_currentIndex);
-    const QVariantMap::const_iterator pageIt = item.constFind("museHubPage");
-
-    if (pageIt != item.cend()) {
-        museHubLauncher()->open(static_cast<mu::musesounds::MuseHubPage>(pageIt.value().toInt()), "welcome_screen");
-        return;
-    }
-
-    interactive()->openUrl(item.value("destinationUrl").toString().toStdString());
+    return m_currentItem;
 }
 
 bool WelcomeDialogModel::showOnStartup() const
