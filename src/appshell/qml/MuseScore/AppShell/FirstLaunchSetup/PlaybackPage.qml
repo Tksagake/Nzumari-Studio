@@ -29,7 +29,7 @@ import MuseScore.AppShell
 
 Page {
     title: qsTrc("appshell/gettingstarted", "Playback")
-    explanation: qsTrc("appshell/gettingstarted", "Discover new sound libraries in MuseHub and enjoy realistic score playback")
+    explanation: qsTrc("appshell/gettingstarted", "Hear your compositions with the available playback sound libraries")
 
     titleContentSpacing: 12
 
@@ -43,7 +43,7 @@ Page {
         id: image
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        source: "resources/MuseSounds.png"
+        source: "resources/nzumari-icon.svg"
         sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
 
         layer.enabled: ui.isEffectsAllowed
