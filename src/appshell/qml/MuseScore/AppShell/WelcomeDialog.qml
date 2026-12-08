@@ -204,7 +204,7 @@ StyledDialogView {
             navigation.accessible.description: prv.titleText + "; " + prv.descText
 
             onClicked: {
-                model.openCurrentItem()
+                root.accept()
             }
         }
 
