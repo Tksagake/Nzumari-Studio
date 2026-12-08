@@ -36,7 +36,7 @@ The project uses the upstream MuseScore 4.7.8 CMake build system. Build requirem
 The standard build entry point is:
 
 ```powershell
-cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release
+cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release -DMUSE_APP_BUILD_MODE=release
 ```
 
 To run the compiled application:
