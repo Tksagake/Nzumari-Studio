@@ -340,7 +340,10 @@ RetVal<ReleaseInfo> AppUpdateService::parseRelease(const QByteArray& json) const
     result.val.fileName = assetObj.value("name").toString().toStdString();
     result.val.fileUrl = assetObj.value("browser_download_url").toString().toStdString();
     result.val.version = version.toStdString();
-    result.val.notes = release.value("bodyMarkdown").toString().toStdString();
+    result.val.notes = release.value("body").toString().toStdString();
+    if (result.val.notes.empty()) {
+        result.val.notes = release.value("bodyMarkdown").toString().toStdString();
+    }
 
     return result;
 }
