@@ -23,8 +23,6 @@ include(GetPlatformInfo)
 if (OS_IS_MAC)
     # See also SetupIconComposerIcon.cmake
 
-    install(FILES AppIcon/MS4_AppIcon.icns RENAME MsczIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
-    install(FILES AppIcon/MS4_AppIcon.icns RENAME MscxIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
 
 elseif(OS_IS_WIN)
     # See also windows_icons.rc
