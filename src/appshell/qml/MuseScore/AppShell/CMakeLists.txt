@@ -85,8 +85,6 @@ qt_add_qml_module(appshell_qml
         WelcomeDialog.qml
         WindowContent.qml
     RESOURCES
-        FirstLaunchSetup/resources/MuseSounds.png
-        FirstLaunchSetup/resources/VideoTutorials.png
         resources/mu_logo.svg
         resources/nzumari-icon.svg
     IMPORTS
@@ -104,7 +102,6 @@ qt_add_qml_module(appshell_qml
         TARGET engraving_qml
         TARGET inspector_qml
         TARGET instrumentsscene_qml
-        TARGET musesounds_qml
         TARGET notationscene_qml
         TARGET palette_qml
         TARGET playback_qml
