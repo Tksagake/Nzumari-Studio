@@ -23,6 +23,7 @@
 #include <csignal>
 
 #include <QApplication>
+#include <QIcon>
 #include <QStyleHints>
 #include <QQuickWindow>
 #include <QSslSocket>
@@ -116,12 +117,12 @@ int main(int argc, char** argv)
 // Can't use MUSE_APP_TITLE until next major release, because this "application name" is used to determine
 // where user settings are stored. Changing it would result in all user settings being lost.
 #ifdef MUSE_APP_UNSTABLE
-    QCoreApplication::setApplicationName("MuseScore4Development");
+    QCoreApplication::setApplicationName("NzumariStudio");
 #else
-    QCoreApplication::setApplicationName("MuseScore4");
+    QCoreApplication::setApplicationName("NzumariStudio");
 #endif
-    QCoreApplication::setOrganizationName("MuseScore");
-    QCoreApplication::setOrganizationDomain("musescore.org");
+    QCoreApplication::setOrganizationName("Vivace Music Consultancy");
+    QCoreApplication::setOrganizationDomain("vivaceke.co.ke");
     QCoreApplication::setApplicationVersion(MUSE_APP_VERSION);
 
 #if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WASM)
@@ -129,7 +130,7 @@ int main(int argc, char** argv)
 #ifndef MUSE_APP_INSTALL_SUFFIX
 #define MUSE_APP_INSTALL_SUFFIX ""
 #endif
-    QGuiApplication::setDesktopFileName("org.musescore.MuseScore" MUSE_APP_INSTALL_SUFFIX);
+    QGuiApplication::setDesktopFileName("ke.co.vivace.nzumari.studio" MUSE_APP_INSTALL_SUFFIX);
 #endif
 
     using namespace muse;
@@ -174,6 +175,10 @@ int main(int argc, char** argv)
     CmdOptions opt;
     opt.runMode = IApplication::RunMode::GuiApp;
 #endif
+
+    if (qapp->inherits("QGuiApplication")) {
+        QGuiApplication::setWindowIcon(QIcon(":/resources/nzumari-icon.svg"));
+    }
 
     AppFactory f;
     std::shared_ptr<muse::IApplication> app = f.newApp(opt);
