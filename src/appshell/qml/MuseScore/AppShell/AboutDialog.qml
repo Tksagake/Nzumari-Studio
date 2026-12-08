@@ -59,7 +59,7 @@ StyledDialogView {
                 id: logo
                 Layout.alignment: Qt.AlignHCenter
 
-                source: "resources/mu_logo.svg"
+                source: "resources/nzumari-icon.svg"
                 sourceSize: Qt.size(100, 100)
 
                 MouseArea {
