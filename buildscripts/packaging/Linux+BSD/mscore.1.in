@@ -419,24 +419,22 @@ respectively, instead.
 .Pp
 The per-user data (extensions, plugins, soundfonts, styles, templates) and
 files (images, scores) are normally installed into subdirectories under
-.Pa $XDG_DOCUMENTS_DIR/Nzumari Studio3/
+.Pa $XDG_DOCUMENTS_DIR/NzumariStudio/
 but may be changed in the configuration.
 Note that snapshot, alpha and beta versions use
-.Pa Nzumari Studio3Development
+.Pa NzumariStudio
 instead of
-.Pa Nzumari Studio3
+.Pa NzumariStudio
 in all of these paths.
 .Pp
-.Pa $XDG_CONFIG_HOME/Nzumari Studio/Nzumari Studio3.ini
+.Pa $XDG_CONFIG_HOME/Vivace Music Consultancy/NzumariStudio/NzumariStudio.ini
 contains the user preferences, list of recently used files and their
 locations, window sizes and positions, etc.
 See above for development version paths.
 .Pp
-.Pa $XDG_DATA_HOME/Nzumari Studio/Nzumari Studio3/
+.Pa $XDG_DATA_HOME/Vivace Music Consultancy/NzumariStudio/
 contains updated localisation files downloaded from within the
-program, plugin information, cached scores, credentials for the
-.Pa nzumari.com
-community site, session information, synthesiser settings, custom
+program, plugin information, cached scores, session information, synthesiser settings, custom
 key and time signatures and shortcuts.
 See above for development version paths.
 .Sh EXAMPLES
@@ -524,8 +522,7 @@ file with the full orchestra sound, whereas the equivalent part
 of the Reunion conversion will be silently ignored (because the
 Reunion piece (a Nzumari Studio demo) has no excerpts defined).
 .Pp
-.Pa https://nzumari.vivaceke.co.ke/sites/nzumari.org/files/midi_import_options_0.xml
-is a sample MIDI import operations file for the
+The bundled MIDI import operations example can be used with the
 .Fl M
 option.
 .Sh DIAGNOSTICS
@@ -537,11 +534,11 @@ option.
 .Xr qtoptions 7
 .Bl -tag -width Ds
 .It Pa https://nzumari.vivaceke.co.ke
-Online Handbook, full user manual
+Nzumari Studio website and product information
 .It Pa mailto:nzumari@vivaceke.co.ke
-Support Forum
-.It Pa https://nzumari.vivaceke.co.ke/appendix/command-line-usage
-Further documentation of command line options
+Nzumari support contact
+.It Pa https://nzumari.vivaceke.co.ke/
+Nzumari Studio product information and release downloads
 .It Pa http://doc.qt.io/qt\-5/qguiapplication.html#supported\-command\-line\-options
 Documentation of automatic Qt command line options
 .El
