@@ -168,15 +168,6 @@ async::Notification AppShellConfiguration::startupScorePathChanged() const
 
 std::string AppShellConfiguration::handbookUrl() const
 {
-    std::string utm = utmParameters(UTM_MEDIUM_MENU);
-    std::string languageCode = currentLanguageCode();
-
-    QStringList params = {
-        "tag=handbook",
-        "locale=" + QString::fromStdString(languageCode),
-        QString::fromStdString(utm)
-    };
-
     return NZUMARI_WEBSITE_URL;
 }
 
