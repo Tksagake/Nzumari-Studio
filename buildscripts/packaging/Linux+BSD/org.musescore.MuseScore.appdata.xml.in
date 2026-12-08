@@ -12,7 +12,7 @@
     <url type="vcs-browser">https://github.com/Tksagake/Nzumari-Studio</url>
     <launchable type="desktop-id">ke.co.vivace.nzumari.studio@MUSE_APP_INSTALL_SUFFIX@.desktop</launchable>
     <provides>
-        <binary>nzumari-studio</binary>
+        <binary>nzumari-studio@MUSE_APP_INSTALL_SUFFIX@</binary>
     </provides>
     <developer>
         <name>Vivace Music Consultancy</name>
