@@ -27,54 +27,35 @@
 
 #include "modularity/ioc.h"
 #include "iappshellconfiguration.h"
-#include "iinteractive.h"
-#include "musesounds/imusehublauncher.h"
 
 namespace mu::appshell {
 class WelcomeDialogModel : public QObject, public muse::Contextable
 {
     Q_OBJECT
 
-    Q_PROPERTY(int count READ count NOTIFY itemsChanged)
-
     Q_PROPERTY(QVariant currentItem READ currentItem NOTIFY currentItemChanged)
-    Q_PROPERTY(int currentIndex READ currentIndex NOTIFY currentItemChanged)
 
     Q_PROPERTY(bool showOnStartup READ showOnStartup WRITE setShowOnStartup NOTIFY showOnStartupChanged)
 
     QML_ELEMENT
 
     muse::GlobalInject<IAppShellConfiguration> configuration;
-    muse::ContextInject<muse::IInteractive> interactive = { this };
-    muse::ContextInject<musesounds::IMuseHubLauncher> museHubLauncher = { this };
 
 public:
     WelcomeDialogModel();
 
     Q_INVOKABLE void init();
 
-    int count() const { return static_cast<int>(m_items.size()); }
-
     QVariantMap currentItem() const;
-    int currentIndex() const { return static_cast<int>(m_currentIndex); }
-
-    Q_INVOKABLE void nextItem();
-    Q_INVOKABLE void prevItem();
-    Q_INVOKABLE void openCurrentItem();
 
     bool showOnStartup() const;
     void setShowOnStartup(bool show);
 
 signals:
-    void itemsChanged();
     void currentItemChanged();
     void showOnStartupChanged();
 
 private:
-    bool hasPrev() const { return m_currentIndex > 0; }
-    bool hasNext() const { return m_currentIndex < m_items.size() - 1; }
-
-    std::vector<QVariantMap> m_items;
-    size_t m_currentIndex = 0;
+    QVariantMap m_currentItem;
 };
 }
