@@ -48,7 +48,7 @@ jobs:
         shell: pwsh
         run: |
           python -m pip install --upgrade pip aqtinstall
-          python -m aqt install-qt windows desktop 6.10.2 win64_msvc2022_64 --modules qtshadertools qt5compat qtnetworkauth qtscxml --outputdir C:\Qt
+          python -m aqt install-qt windows desktop 6.10.2 win64_msvc2022_64 --modules qtsvg qtshadertools qt5compat qtnetworkauth qtscxml --outputdir C:\Qt
           if (-not (Test-Path "$env:QTDIR\bin\qmake.exe")) {
             throw "Qt installation did not produce qmake.exe at $env:QTDIR"
           }
