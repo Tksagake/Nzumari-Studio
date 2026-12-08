@@ -3,13 +3,14 @@
 #include <QDataStream>
 #include <QFile>
 #include <QImage>
+#include <QStringList>
 #include <QPainter>
 #include <QSvgRenderer>
 
 int main(int argc, char** argv)
 {
     QGuiApplication app(argc, argv);
-    if (argc != 3) {
+    if (argc != 8) {
         return 2;
     }
 
@@ -61,6 +62,23 @@ int main(int argc, char** argv)
     for (const QByteArray& image : images) {
         if (output.write(image) != image.size()) {
             return 6;
+        }
+    }
+
+    const QList<int> pngSizes { 16, 32, 96, 128, 512 };
+    for (int i = 0; i < pngSizes.size(); ++i) {
+        const int size = pngSizes[i];
+        QImage image(size, size, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+
+        QPainter painter(&image);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        renderer.render(&painter, QRectF(0, 0, size, size));
+        painter.end();
+
+        if (!image.save(QString::fromLocal8Bit(argv[i + 3]), "PNG")) {
+            return 7;
         }
     }
 
