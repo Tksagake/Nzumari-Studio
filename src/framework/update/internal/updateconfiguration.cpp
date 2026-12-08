@@ -61,7 +61,9 @@ void UpdateConfiguration::init()
 
 bool UpdateConfiguration::isAppUpdatable() const
 {
-    return true;
+    // Nzumari update distribution is not published yet. Keep the updater hidden
+    // until Nzumari-hosted release assets and release notes are available.
+    return false;
 }
 
 bool UpdateConfiguration::allowUpdateOnPreRelease() const
