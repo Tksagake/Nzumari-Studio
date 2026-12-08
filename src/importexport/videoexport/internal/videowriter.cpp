@@ -439,8 +439,8 @@ void VideoWriter::doGenerate(muse::media::IVideoEncoderPtr encoder, INotationPtr
         return;
     }
 
-    // Add "Made with MuseScore"
-    if (!generateTrailingFrames(encoder, actualConfig)) {
+    // Add the Nzumari Studio end card.
+    if (!generateTrailingFrames(encoder, qp, frame, actualConfig, leadingFrameCount + scoreFrameCount, totalFrameCount)) {
         return;
     }
 
@@ -528,24 +528,69 @@ bool VideoWriter::generateLeadingFrames(muse::media::IVideoEncoderPtr encoder, I
     return true;
 }
 
-bool VideoWriter::generateTrailingFrames(muse::media::IVideoEncoderPtr encoder, const Config& config)
+bool VideoWriter::generateTrailingFrames(muse::media::IVideoEncoderPtr encoder, QPainter& painter, QImage& frame,
+                                         const Config& config, int firstFrame, int totalFrameCount)
 {
-    int trailingFrameCount = static_cast<int>(config.trailingSec * config.fps);
+    const int trailingFrameCount = static_cast<int>(config.trailingSec * config.fps);
     if (trailingFrameCount <= 0) {
         return true;
     }
 
-    static const muse::io::path_t RESOURCE_PATH = ":/videoexport/internal/resources/video_made_with.mp4";
+    const qreal scale = config.height / 1080.0;
+    const qreal iconSize = std::min(config.height * 0.24, config.width * 0.18);
+    const QRectF iconRect((config.width - iconSize) / 2.0, config.height * 0.16, iconSize, iconSize);
+    const QRectF titleRect(config.width * 0.08, config.height * 0.46, config.width * 0.84, config.height * 0.10);
+    const QRectF subtitleRect(config.width * 0.08, config.height * 0.59, config.width * 0.84, config.height * 0.07);
+    const QRectF websiteRect(config.width * 0.08, config.height * 0.78, config.width * 0.84, config.height * 0.05);
 
-    muse::io::File resource(RESOURCE_PATH);
-    if (!resource.open(muse::io::File::ReadOnly)) {
-        return true;
+    QSvgRenderer logo(QStringLiteral(":/videoexport/nzumari-icon.svg"));
+
+    QFont titleFont(QStringLiteral("Muse Sans"));
+    titleFont.setPixelSize(qRound(58.0 * scale));
+    titleFont.setWeight(QFont::DemiBold);
+
+    QFont subtitleFont(QStringLiteral("Muse Sans"));
+    subtitleFont.setPixelSize(qRound(27.0 * scale));
+    subtitleFont.setWeight(QFont::Medium);
+
+    QFont websiteFont(QStringLiteral("Muse Sans"));
+    websiteFont.setPixelSize(qRound(21.0 * scale));
+    websiteFont.setWeight(QFont::Normal);
+
+    for (int f = 0; f < trailingFrameCount; ++f) {
+        if (m_abort) {
+            m_writeRet = make_ret(muse::Ret::Code::Cancel);
+            m_progress.finish(m_writeRet);
+            return false;
+        }
+
+        m_progress.progress(firstFrame + f, totalFrameCount);
+
+        painter.fillRect(frame.rect(), QColor(23, 59, 48));
+        painter.fillRect(QRectF(config.width * 0.40, config.height * 0.72,
+                                config.width * 0.20, std::max(2.0, 3.0 * scale)),
+                         QColor(198, 166, 107));
+
+        if (logo.isValid()) {
+            logo.render(&painter, iconRect);
+        }
+
+        painter.setPen(QColor(244, 240, 230));
+        painter.setFont(titleFont);
+        painter.drawText(titleRect, Qt::AlignHCenter | Qt::AlignVCenter, QStringLiteral("Nzumari Studio"));
+
+        painter.setPen(QColor(198, 166, 107));
+        painter.setFont(subtitleFont);
+        painter.drawText(subtitleRect, Qt::AlignHCenter | Qt::AlignVCenter,
+                         QStringLiteral("Music Composition & Notation"));
+
+        painter.setPen(QColor(244, 240, 230));
+        painter.setFont(websiteFont);
+        painter.drawText(websiteRect, Qt::AlignHCenter | Qt::AlignVCenter,
+                         QStringLiteral("nzumari.vivaceke.co.ke"));
+
+        encoder->encodeImage(frame);
     }
-
-    muse::ByteArray videoData = resource.readAll();
-    resource.close();
-
-    encoder->encodeVideo(videoData, trailingFrameCount);
 
     return true;
 }
