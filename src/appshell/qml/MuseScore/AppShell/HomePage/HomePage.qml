@@ -31,7 +31,6 @@ import Muse.Dock
 import Muse.Cloud
 import Muse.Learn
 import MuseScore.Project
-import MuseScore.MuseSounds
 
 DockPage {
     id: root
@@ -67,7 +66,6 @@ DockPage {
         case "scores": root.central = scoresComp; break
         case "plugins": root.central = extensionsComp; break // backward compatibility
         case "extensions": root.central = extensionsComp; break
-        case "musesounds": root.central = museSoundsComp; break
         case "learn": root.central = learnComp; break
         case "account": root.central = accountComp; break
         }
@@ -129,12 +127,6 @@ DockPage {
         id: extensionsComp
 
         PluginsPage {}
-    }
-
-    Component {
-        id: museSoundsComp
-
-        MuseSoundsPage {}
     }
 
     Component {
