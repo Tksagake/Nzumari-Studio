@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-    <id>ke.co.vivace.nzumari.studio</id>
+    <id>ke.co.vivace.nzumari.studio@MUSE_APP_INSTALL_SUFFIX@</id>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-only</project_license>
     <name>Nzumari Studio</name>
@@ -10,7 +10,7 @@
         <p>It provides a visual score editor, professional music engraving, score playback, printing, and music import and export workflows.</p>
     </description>
     <url type="vcs-browser">https://github.com/Tksagake/Nzumari-Studio</url>
-    <launchable type="desktop-id">ke.co.vivace.nzumari.studio.desktop</launchable>
+    <launchable type="desktop-id">ke.co.vivace.nzumari.studio@MUSE_APP_INSTALL_SUFFIX@.desktop</launchable>
     <provides>
         <binary>nzumari-studio</binary>
     </provides>
