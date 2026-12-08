@@ -128,7 +128,22 @@ void ThemesPageModel::setCurrentThemeCode(const QString& themeCode)
 
 QStringList ThemesPageModel::accentColors() const
 {
-    return uiConfiguration()->possibleAccentColors();
+    QStringList colors = uiConfiguration()->possibleAccentColors();
+
+    const QStringList brandColors {
+        QStringLiteral("#173B30"),
+        QStringLiteral("#F4F0E6"),
+        QStringLiteral("#C6A66B"),
+        QStringLiteral("#702F3B")
+    };
+
+    for (const QString& color : brandColors) {
+        if (!colors.contains(color, Qt::CaseInsensitive)) {
+            colors.prepend(color);
+        }
+    }
+
+    return colors;
 }
 
 int ThemesPageModel::currentAccentColorIndex() const
