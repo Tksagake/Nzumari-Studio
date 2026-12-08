@@ -50,5 +50,7 @@ void LearnModule::onInit(const IApplication::RunMode&)
 
 void LearnModule::onDelayedInit()
 {
-    m_learnService->refreshPlaylists();
+    // Do not fetch MuseScore-hosted tutorial playlists during Nzumari Studio startup.
+    // The learning module can load configured content explicitly if a Nzumari learning
+    // experience is introduced later.
 }
