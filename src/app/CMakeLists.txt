@@ -22,14 +22,14 @@
 # Setup main application
 ###########################################
 
-set(EXECUTABLE_NAME mscore)
+set(EXECUTABLE_NAME nzumari-studio)
 
 ###########################################
 # Platform specific
 ###########################################
 include(GetPlatformInfo)
 if (OS_IS_WIN)
-    set(EXECUTABLE_NAME ${MUSE_APP_NAME}${MUSE_APP_VERSION_MAJOR})
+    set(EXECUTABLE_NAME ${MUSE_APP_NAME_MACHINE_READABLE}${MUSE_APP_VERSION_MAJOR})
 
     include(GetCompilerInfo)
 
