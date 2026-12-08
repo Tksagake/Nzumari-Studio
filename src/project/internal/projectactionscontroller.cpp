@@ -480,7 +480,7 @@ void ProjectActionsController::downloadAndOpenCloudProject(int scoreId, const QS
         return;
     }
 
-    std::string dialogText = muse::trc("project/save", "Log in or create a free account on MuseScore.com to open this score.");
+    std::string dialogText = muse::trc("project/save", "This score is hosted on MuseScore.com, an external service. Sign in to that service to open it.");
     Ret ret = museScoreComService()->authorization()->ensureAuthorization(false, dialogText).ret;
     if (!ret) {
         return;
@@ -1048,7 +1048,7 @@ bool ProjectActionsController::saveProjectToCloud(CloudProjectInfo info, SaveMod
     if (!isCloudAvailable) {
         warnCloudIsNotAvailable();
     } else {
-        std::string dialogText = muse::trc("project/save", "Log in to MuseScore.com to save this score to the cloud.");
+        std::string dialogText = muse::trc("project/save", "This score is linked to an external MuseScore.com cloud account. Sign in to that service to save it.");
         RetVal<Val> retVal = museScoreComService()->authorization()->ensureAuthorization(true, dialogText);
         if (!retVal.ret) {
             return false;
@@ -1419,7 +1419,7 @@ void ProjectActionsController::onProjectSuccessfullyUploaded(const QUrl& urlToOp
     IInteractive::ButtonData okBtn = interactive()->buttonData(IInteractive::Button::Ok);
 
     std::string msg = muse::trc("project/save", "All saved changes will now update to the cloud. "
-                                                "You can manage this file in the score manager on MuseScore.com.");
+                                                "This online file is managed by the external MuseScore.com service.");
 
     interactive()->info(muse::trc("global", "Success!"), msg, { viewOnlineBtn, okBtn },
                         static_cast<int>(IInteractive::Button::Ok))
