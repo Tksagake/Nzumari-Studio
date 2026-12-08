@@ -23,21 +23,21 @@ include(GetPlatformInfo)
 if (OS_IS_MAC)
     # See also SetupIconComposerIcon.cmake
 
-    install(FILES MsczIcon/MS4_MsczIcon.icns RENAME MsczIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
-    install(FILES MscxIcon/MS4_MscxIcon.icns RENAME MscxIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
+    install(FILES AppIcon/MS4_AppIcon.icns RENAME MsczIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
+    install(FILES AppIcon/MS4_AppIcon.icns RENAME MscxIcon.icns DESTINATION ${Mscore_SHARE_NAME}${Mscore_INSTALL_NAME})
 
 elseif(OS_IS_WIN)
     # See also windows_icons.rc
 
     if (WIN_PORTABLE)
         install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio.ico RENAME appicon.ico DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
-        install(FILES AppIcon/MS4_AppIcon_16x16.png RENAME appicon_16.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
-        install(FILES AppIcon/MS4_AppIcon_32x32.png RENAME appicon_32.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
-        install(FILES AppIcon/MS4_AppIcon_128x128.png RENAME appicon_128.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
-        install(FILES MsczIcon/MS4_MsczIcon.ico RENAME mscz.ico DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
-        install(FILES MsczIcon/MS4_MsczIcon_512x512.png RENAME mscz.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
-        install(FILES MscxIcon/MS4_MscxIcon.ico RENAME mscx.ico DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
-        install(FILES MscxIcon/MS4_MscxIcon_512x512.png RENAME mscx.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio_16.png RENAME appicon_16.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio_32.png RENAME appicon_32.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio_128.png RENAME appicon_128.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio.ico RENAME mscz.ico DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio_512.png RENAME mscz.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio.ico RENAME mscx.ico DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
+        install(FILES ${PROJECT_BINARY_DIR}/NzumariStudio_512.png RENAME mscx.png DESTINATION ${CMAKE_INSTALL_PREFIX}/../AppInfo/FileTypeIcons)
     endif()
 
 elseif(OS_IS_LIN)
@@ -45,22 +45,10 @@ elseif(OS_IS_LIN)
             RENAME nzumari-studio${MUSE_APP_INSTALL_SUFFIX}.svg
             DESTINATION share/icons/hicolor/scalable/apps)
 
-    foreach(SIZE 16 24 32 48 64 96 128 512)
-        install(FILES AppIcon/MS4_AppIcon_${SIZE}x${SIZE}.png 
-                RENAME mscore${MUSE_APP_INSTALL_SUFFIX}.png 
-                DESTINATION share/icons/hicolor/${SIZE}x${SIZE}/apps)
-    endforeach()
-
-    install(FILES MsczIcon/MS4_MsczIcon_512x512.png 
-            RENAME application-x-musescore${MUSE_APP_INSTALL_SUFFIX}.png
-            DESTINATION share/icons/hicolor/512x512/mimetypes)
-    install(FILES MscxIcon/MS4_MscxIcon_512x512.png 
-            RENAME application-x-musescore${MUSE_APP_INSTALL_SUFFIX}+xml.png
-            DESTINATION share/icons/hicolor/512x512/mimetypes)
-    install(FILES MsczIcon/MS4_MsczIcon.svg 
+    install(FILES ${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg
             RENAME application-x-musescore${MUSE_APP_INSTALL_SUFFIX}.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes)
-    install(FILES MscxIcon/MS4_MscxIcon.svg 
+    install(FILES ${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg
             RENAME application-x-musescore${MUSE_APP_INSTALL_SUFFIX}+xml.svg
             DESTINATION share/icons/hicolor/scalable/mimetypes)
 
