@@ -44,12 +44,9 @@ FocusScope {
     onSubSectionChanged: applySubSection()
 
     function applySubSection() {
-        switch (root.subSection) {
-        case "newAndRecent": scoresPageModel.tabIndex = 0; break
-        default: return
+        if (root.subSection.length > 0) {
+            root.subSectionApplied()
         }
-
-        root.subSectionApplied()
     }
 
     NavigationSection {
@@ -71,7 +68,6 @@ FocusScope {
 
     Component.onCompleted: {
         applySubSection()
-        scoresPageModel.tabIndex = 0
     }
 
     Rectangle {
@@ -260,7 +256,7 @@ FocusScope {
             FlatButton {
                 navigation.name: "NewScore"
                 navigation.panel: navBottomPanel
-                navigation.column: 2
+                navigation.column: 1
 
                 accentButton: true
                 text: qsTrc("project", "New composition")
@@ -273,7 +269,7 @@ FocusScope {
             FlatButton {
                 navigation.name: "ConvertFileToScore"
                 navigation.panel: navBottomPanel
-                navigation.column: 3
+                navigation.column: 2
 
                 text: qsTrc("project", "Convert…")
 
@@ -285,7 +281,7 @@ FocusScope {
             FlatButton {
                 navigation.name: "Open other Score"
                 navigation.panel: navBottomPanel
-                navigation.column: 4
+                navigation.column: 3
 
                 text: qsTrc("project", "Open other…")
 
