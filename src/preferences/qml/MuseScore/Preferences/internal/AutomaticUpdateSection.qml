@@ -27,11 +27,10 @@ import Muse.UiComponents
 BaseSection {
     id: root
 
-    title: qsTrc("preferences", "Automatic update check")
+    title: qsTrc("preferences", "Updates")
 
     property bool isAppUpdatable: true
     property alias needCheckForNewAppVersion: needCheckBox.checked
-    property string museScorePrivacyPolicyUrl
 
     signal needCheckForNewAppVersionChangeRequested(bool check)
 
@@ -39,7 +38,7 @@ BaseSection {
         id: needCheckBox
         width: parent.width
 
-        text: qsTrc("preferences", "Check to see if a new version of MuseScore Studio is available")
+        text: qsTrc("preferences", "Check for a new Nzumari Studio version")
 
         visible: root.isAppUpdatable
 
@@ -55,8 +54,7 @@ BaseSection {
     StyledTextLabel {
         width: parent.width
 
-        text: qsTrc("preferences", "Update checking requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our <a href=\"%1\">privacy policy</a> for more info.")
-              .arg(root.museScorePrivacyPolicyUrl)
+        text: qsTrc("preferences", "Nzumari Studio automatic updates are not available yet. Release downloads will be provided through Nzumari channels.")
               .replace("\n", "<br>")
 
         horizontalAlignment: Qt.AlignLeft
