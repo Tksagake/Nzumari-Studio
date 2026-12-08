@@ -41,6 +41,10 @@ elseif(OS_IS_WIN)
     endif()
 
 elseif(OS_IS_LIN)
+    install(FILES ${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg
+            RENAME nzumari-studio${MUSE_APP_INSTALL_SUFFIX}.svg
+            DESTINATION share/icons/hicolor/scalable/apps)
+
     foreach(SIZE 16 24 32 48 64 96 128 512)
         install(FILES AppIcon/MS4_AppIcon_${SIZE}x${SIZE}.png 
                 RENAME mscore${MUSE_APP_INSTALL_SUFFIX}.png 
