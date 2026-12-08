@@ -48,8 +48,6 @@ static const Settings::Key STARTUP_SCORE_PATH(module_name, "application/startup/
 
 static const std::string NZUMARI_WEBSITE_URL("https://nzumari.vivaceke.co.ke/");
 
-static const std::string MUSESCORE_FORUM_URL_PATH("/forum");
-static const std::string MUSESCORE_CONTRIBUTE_URL_PATH("/contribute");
 static const std::string MUSICXML_URL("https://w3.org");
 static const std::string MUSICXML_LICENSE_URL(MUSICXML_URL + "/community/about/process/final/");
 static const std::string MUSICXML_LICENSE_DEED_URL(MUSICXML_URL + "/community/about/process/fsa-deed/");
@@ -187,12 +185,12 @@ std::string AppShellConfiguration::museScoreUrl() const
 
 std::string AppShellConfiguration::museScoreForumUrl() const
 {
-    return museScoreUrl() + MUSESCORE_FORUM_URL_PATH;
+    return "mailto:nzumari@vivaceke.co.ke";
 }
 
 std::string AppShellConfiguration::museScoreContributionUrl() const
 {
-    return museScoreUrl() + MUSESCORE_CONTRIBUTE_URL_PATH;
+    return "https://github.com/Tksagake/Nzumari-Studio";
 }
 
 std::string AppShellConfiguration::musicXMLLicenseUrl() const
@@ -296,7 +294,7 @@ std::string AppShellConfiguration::utmParameters(const std::string& utmMedium) c
 {
     return "utm_source=desktop&utm_medium=" + utmMedium
            + "&utm_content=" + application()->revision().toStdString()
-           + "&utm_campaign=MuseScore" + application()->version().toStdString();
+           + "&utm_campaign=NzumariStudio" + application()->version().toStdString();
 }
 
 std::string AppShellConfiguration::currentLanguageCode() const
