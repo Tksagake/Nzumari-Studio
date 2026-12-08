@@ -1,90 +1,59 @@
-# ![MuseScore Studio](share/icons/musescore_logo_full.png)
+# Nzumari Studio
 
-Music notation and composition software
+**Compose · Preserve · Evolve · Distribute**
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-[![Coverage](https://s3.us-east-1.amazonaws.com/extensions.musescore.org/test/code_coverage/coverage_badge.svg?)](https://github.com/musescore/MuseScore/actions/workflows/check_unit_tests.yml)
+Nzumari Studio is an open-source music notation and composition application developed by Vivace Music Consultancy. It is built on the **MuseScore Studio 4.7.8 stable** codebase.
 
-MuseScore Studio is an open source and free music notation software. For support, contribution, and bug reports visit MuseScore.org. Fork and make pull requests!
+The project retains the established MuseScore notation workspace, engraving engine, playback, score formats and core composition capabilities while developing a distinct Nzumari desktop identity.
+
+## Source baseline
+
+- Product: Nzumari Studio
+- Upstream project: [MuseScore Studio](https://github.com/musescore/MuseScore)
+- Upstream release baseline: [v4.7.8](https://github.com/musescore/MuseScore/tree/v4.7.8)
+- Upstream baseline commit: `f40e076428f6d549a05bb20cba7ac155c449a057`
+- Version: `4.7.8`
+- Application identifier: `ke.co.vivace.nzumari.studio`
+
+The migration branch is `migration/musescore-4.7.8`. The existing Nzumari 5.0 development work remains on its original branches and is retained as a reference; it is not merged into this stable 4.7.8 baseline.
 
 ## Features
 
-- WYSIWYG design, notes are entered on a "virtual notepaper"
-- TrueType font(s) for printing & display allows for high quality scaling to all sizes
-- Easy & fast note entry
-- Many editing functions
-- MusicXML import/export
-- MIDI (SMF) import/export
-- MEI import/export
-- MuseData import
+Nzumari Studio retains the core MuseScore Studio capabilities, including:
+
+- WYSIWYG music notation and score editing
+- Note entry and comprehensive score-editing tools
+- High-quality music engraving and printing
+- MusicXML, MIDI and MEI import/export
 - MIDI input for note entry
-- Integrated sequencer and software synthesizer to play the score
-- Print or create PDF files
-
-## More info
-
-- [MuseScore Homepage](https://musescore.org)
-- [MuseScore Git workflow instructions](https://musescore.org/en/developers-handbook/git-workflow)
-- [How to compile MuseScore?](https://github.com/musescore/MuseScore/wiki/Set-up-developer-environment)
-
-## License
-
-MuseScore Studio is licensed under GPL version 3.0. See [license file](https://github.com/musescore/MuseScore/blob/master/LICENSE.txt) in the same directory.
-
-## Packages
-
-See [Code Structure on Wiki](https://github.com/musescore/MuseScore/wiki/CodeStructure)
+- Integrated score playback and synthesizer support
+- PDF export and printing
 
 ## Building
 
-**Read the [Compilation section](https://github.com/musescore/MuseScore/wiki/Set-up-developer-environment) of the [MuseScore Wiki](https://github.com/musescore/MuseScore/wiki) for a complete build walkthrough and a list of dependencies.**
+The project uses the upstream MuseScore 4.7.8 CMake build system. Build requirements and dependency versions must follow the 4.7.8 source tree and its official developer documentation; do not assume that build scripts from the 5.0 development branch are compatible.
 
-### Getting sources
+The standard build entry point is:
 
-If using git to download repo of entire code history, type:
+```powershell
+cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release
+```
 
-    git clone https://github.com/musescore/MuseScore.git
-    cd MuseScore
+To run the compiled application:
 
-Otherwise, you can just download the latest source release tarball from the [Releases page](https://github.com/musescore/MuseScore/releases), and then from your download directory type:
+```powershell
+cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release run
+```
 
-    tar xzf MuseScore-x.x.x.tar.gz
-    cd MuseScore-x.x.x
+The Nzumari application has not yet been verified by a completed native Windows build on this migration branch. A successful build and packaging run are required before distributing installers.
 
-### Release Build
+## Upstream project and attribution
 
-To compile MuseScore Studio for release, type:
+Nzumari Studio is derived from [MuseScore Studio](https://github.com/musescore/MuseScore). The upstream project supplies the notation engine and much of the desktop application architecture. This fork retains the upstream licensing and attribution obligations.
 
-    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release
+- [MuseScore Studio developer documentation](https://musescore.org/en/handbook/developers-handbook)
+- [MuseScore Studio build documentation](https://github.com/musescore/MuseScore/wiki)
 
-If something goes wrong, append the word "clean" to the above command to delete the build subdirectory:
+## License
 
-    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release clean
-
-Then try running the first command again.
-
-### Running
-
-To start MuseScore Studio, type:
-
-    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release run
-
-Or run the compiled executable directly.
-
-### Debug Build
-
-A debug version can be built and run by replacing `-DCMAKE_BUILD_TYPE=Release`
-with `-DCMAKE_BUILD_TYPE=Debug` in the above commands.
-
-If you omit the `-DCMAKE_BUILD_TYPE` option entirely then `RelWithDebInfo` is
-used by default, as it provides a useful compromise between Release and Debug.
-
-### Testing
-
-See the [Unit tests section](https://github.com/musescore/MuseScore/wiki/Unit-tests) of the [MuseScore Wiki](https://github.com/musescore/MuseScore/wiki) for instructions on how to run the test suite.
-
-### Code Formatting
-
-Run `./hooks/install.sh` to install a pre-commit hook that will format your staged files. Requires that you install `uncrustify`.
-
-If you have problems, please report them. To uninstall, run `./hooks/uninstall.sh`.
+Nzumari Studio is distributed under the GNU General Public License, version 3.0 (GPL-3.0), in accordance with the upstream MuseScore Studio codebase. See [LICENSE.txt](LICENSE.txt) for the license text and notices.
