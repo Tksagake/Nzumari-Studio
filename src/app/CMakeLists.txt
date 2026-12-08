@@ -41,17 +41,35 @@ if (OS_IS_WIN)
     target_link_libraries(nzumari_icon_generator PRIVATE Qt6::Gui Qt6::Svg)
 
     set(NZUMARI_WINDOWS_ICON_FILE "${PROJECT_BINARY_DIR}/NzumariStudio.ico")
+    set(NZUMARI_WINDOWS_ICON_16 "${PROJECT_BINARY_DIR}/NzumariStudio_16.png")
+    set(NZUMARI_WINDOWS_ICON_32 "${PROJECT_BINARY_DIR}/NzumariStudio_32.png")
+    set(NZUMARI_WINDOWS_ICON_96 "${PROJECT_BINARY_DIR}/NzumariStudio_96.png")
+    set(NZUMARI_WINDOWS_ICON_128 "${PROJECT_BINARY_DIR}/NzumariStudio_128.png")
+    set(NZUMARI_WINDOWS_ICON_512 "${PROJECT_BINARY_DIR}/NzumariStudio_512.png")
     add_custom_command(
         OUTPUT ${NZUMARI_WINDOWS_ICON_FILE}
+            ${NZUMARI_WINDOWS_ICON_16} ${NZUMARI_WINDOWS_ICON_32}
+            ${NZUMARI_WINDOWS_ICON_96} ${NZUMARI_WINDOWS_ICON_128}
+            ${NZUMARI_WINDOWS_ICON_512}
         COMMAND $<TARGET_FILE:nzumari_icon_generator>
             "${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg"
             "${NZUMARI_WINDOWS_ICON_FILE}"
+            "${NZUMARI_WINDOWS_ICON_16}"
+            "${NZUMARI_WINDOWS_ICON_32}"
+            "${NZUMARI_WINDOWS_ICON_96}"
+            "${NZUMARI_WINDOWS_ICON_128}"
+            "${NZUMARI_WINDOWS_ICON_512}"
         DEPENDS nzumari_icon_generator
             ${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg
         VERBATIM
     )
 
-    add_custom_target(nzumari_windows_icon DEPENDS ${NZUMARI_WINDOWS_ICON_FILE})
+    add_custom_target(nzumari_windows_icon DEPENDS
+        ${NZUMARI_WINDOWS_ICON_FILE}
+        ${NZUMARI_WINDOWS_ICON_16} ${NZUMARI_WINDOWS_ICON_32}
+        ${NZUMARI_WINDOWS_ICON_96} ${NZUMARI_WINDOWS_ICON_128}
+        ${NZUMARI_WINDOWS_ICON_512}
+    )
 
     set(WINDOWS_ICONS_RC "${PROJECT_BINARY_DIR}/nzumari_windows_icons.rc")
     file(WRITE "${WINDOWS_ICONS_RC}"
