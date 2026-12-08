@@ -2,7 +2,7 @@
 # Write keys in the order specified in https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-latest.html#recognized-keys
 # After editing, run this command to check for errors: $ desktop-file-validate [filename]
 Type=Application
-# Version of Desktop Entry Spec, not MuseScore version. Don't upgrade prematurely.
+# Version of Desktop Entry Spec, not Nzumari Studio version. Don't upgrade prematurely.
 Version=1.0
 Name=@DESKTOP_LAUNCHER_NAME@
 GenericName=Music notation
@@ -14,7 +14,7 @@ Comment[fr]=Gravure de partitions musicales
 Icon=mscore@MUSE_APP_INSTALL_SUFFIX@
 Exec=mscore@MUSE_APP_INSTALL_SUFFIX@ %U
 Terminal=false
-MimeType=application/x-musescore;application/x-musescore+xml;x-scheme-handler/musescore;application/vnd.recordare.musicxml;application/vnd.recordare.musicxml+xml;application/x-mei+xml;audio/midi;application/x-bww;application/x-biab;application/x-capella;audio/x-gtp;application/x-musedata;application/x-overture;audio/x-ptb;application/x-tef;application/x-sf2;application/x-sf3;
+MimeType=application/x-nzumari-studio;application/x-nzumari-studio+xml;x-scheme-handler/nzumari-studio;application/vnd.recordare.musicxml;application/vnd.recordare.musicxml+xml;application/x-mei+xml;audio/midi;application/x-bww;application/x-biab;application/x-capella;audio/x-gtp;application/x-musedata;application/x-overture;audio/x-ptb;application/x-tef;application/x-sf2;application/x-sf3;
 Categories=AudioVideo;Audio;Graphics;2DGraphics;VectorGraphics;RasterGraphics;Publishing;Midi;Mixer;Sequencer;Music;Qt;
 Keywords=music;notation;composition;composing;arranging;making;sheet music;music notation software;lead sheet;leadsheet;score;full score;scorewriter;MIDI;musicxml;playback;instrument;
 Keywords[de]=Musik;Noten;Musiknoten;Komposition;Komponieren;Arrangieren;Notenblatt;Notenblätter;Notationsprogramm;Musiknotationsprogramm;Musiknotation;Tabulatur;MIDI;musicxml;Instrument;
