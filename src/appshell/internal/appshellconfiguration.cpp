@@ -46,10 +46,8 @@ static const Settings::Key WELCOME_DIALOG_LAST_SHOWN_INDEX(module_name, "applica
 static const Settings::Key STARTUP_MODE_TYPE(module_name, "application/startup/modeStart");
 static const Settings::Key STARTUP_SCORE_PATH(module_name, "application/startup/startScore");
 
-static const std::string MUSESCORE_ONLINE_HANDBOOK_URL("https://handbook.musescore.org");
+static const std::string NZUMARI_WEBSITE_URL("https://nzumari.vivaceke.co.ke/");
 
-static const std::string MUSESCORE_ASK_FOR_HELP_URL_PATH("/redirect/post/question");
-static const std::string MUSESCORE_ACCESSIBILITY_STATEMENT_URL_PATH("/about/musescore-studio-accessibility-statement");
 static const std::string MUSESCORE_FORUM_URL_PATH("/forum");
 static const std::string MUSESCORE_CONTRIBUTE_URL_PATH("/contribute");
 static const std::string MUSICXML_URL("https://w3.org");
@@ -179,23 +177,17 @@ std::string AppShellConfiguration::handbookUrl() const
         QString::fromStdString(utm)
     };
 
-    return MUSESCORE_ONLINE_HANDBOOK_URL + "?" + params.join("&").toStdString();
+    return NZUMARI_WEBSITE_URL;
 }
 
 std::string AppShellConfiguration::askForHelpUrl() const
 {
-    std::string languageCode = currentLanguageCode();
-
-    QStringList params = {
-        "locale=" + QString::fromStdString(languageCode)
-    };
-
-    return museScoreUrl() + MUSESCORE_ASK_FOR_HELP_URL_PATH + "?" + params.join("&").toStdString();
+    return "mailto:nzumari@vivaceke.co.ke";
 }
 
 std::string AppShellConfiguration::accessibilityStatementUrl() const
 {
-    return museScoreUrl() + MUSESCORE_ACCESSIBILITY_STATEMENT_URL_PATH;
+    return NZUMARI_WEBSITE_URL;
 }
 
 std::string AppShellConfiguration::museScoreUrl() const
