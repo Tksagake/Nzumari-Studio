@@ -31,7 +31,7 @@ import MuseScore.AppShell
 StyledDialogView {
     id: root
 
-    title: qsTrc("appshell/welcome", "Welcome")
+    title: qsTrc("appshell/welcome", "Welcome to Nzumari Studio")
 
     contentHeight: contentColumn.height + footerArea.height
     contentWidth: 812
@@ -78,7 +78,8 @@ StyledDialogView {
         Row {
             id: imageAndArrowsRow
 
-            height: 322
+            visible: false
+            height: 0
             anchors {
                 left: contentColumn.left
                 right: contentColumn.right
@@ -210,7 +211,8 @@ StyledDialogView {
         Item {
             id: indicatorArea
 
-            height: 60
+            visible: false
+            height: 0
             width: contentColumn.width
 
             PageIndicator {
