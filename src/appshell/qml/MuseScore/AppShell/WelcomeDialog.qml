@@ -76,7 +76,7 @@ StyledDialogView {
             id: descriptionLabel
 
             height: 84
-            width: prv.imageWidth
+            width: 572
             anchors.horizontalCenter: contentColumn.horizontalCenter
 
             text: prv.descText
