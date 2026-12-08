@@ -20,6 +20,9 @@
 
 muse_create_module(iex_videoexport)
 
+set(NZUMARI_VIDEO_ICON "${PROJECT_SOURCE_DIR}/resources/branding/nzumari-icon.svg")
+set_source_files_properties("${NZUMARI_VIDEO_ICON}" PROPERTIES QT_RESOURCE_ALIAS "nzumari-icon.svg")
+
 target_sources(iex_videoexport PRIVATE
     videoexportmodule.cpp
     videoexportmodule.h
@@ -32,12 +35,12 @@ target_sources(iex_videoexport PRIVATE
     internal/videowriter.h
 )
 
-target_link_libraries(iex_videoexport PRIVATE Qt::Concurrent muse::media engraving)
+target_link_libraries(iex_videoexport PRIVATE Qt::Concurrent Qt::Svg muse::media engraving)
 
 qt_add_resources(iex_videoexport iex_videoexport_resources
     PREFIX
         /videoexport
     FILES
-        internal/resources/video_made_with.mp4
+        ${NZUMARI_VIDEO_ICON}
         internal/resources/MuseSans-Medium.ttf
 )
