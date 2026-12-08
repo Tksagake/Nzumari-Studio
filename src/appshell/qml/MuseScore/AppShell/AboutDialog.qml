@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  * MuseScore-Studio-CLA-applies
  *
- * MuseScore Studio
+ * Nzumari Studio
  * Music Composition & Notation
  *
  * Copyright (C) 2021-2024 MuseScore Limited and others
@@ -31,7 +31,7 @@ import MuseScore.AppShell
 StyledDialogView {
     id: root
 
-    title: qsTrc("appshell/about", "About MuseScore Studio")
+    title: qsTrc("appshell/about", "About Nzumari Studio")
 
     contentHeight: 424
     contentWidth: 480
