@@ -9,12 +9,12 @@
 
 	<key>UTExportedTypeDeclarations</key>
 	<array>
-		<!-- MuseScore documents -->
+		<!-- Nzumari Studio score documents; retain upstream UTI identifiers for compatibility. -->
 		<dict>
 			<key>UTTypeIdentifier</key>
 			<string>org.musescore.mscz</string>
 			<key>UTTypeDescription</key>
-			<string>MuseScore File</string>
+			<string>Nzumari Studio Score</string>
 			<key>UTTypeIconFile</key>
 			<string>MsczIcon.icns</string>
 			<key>UTTypeConformsTo</key>
@@ -38,7 +38,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>org.musescore.mscx</string>
 			<key>UTTypeDescription</key>
-			<string>MuseScore Uncompressed File</string>
+			<string>Nzumari Studio Score (uncompressed)</string>
 			<key>UTTypeIconFile</key>
 			<string>MscxIcon.icns</string>
 			<key>UTTypeConformsTo</key>
@@ -62,7 +62,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>org.musescore.mscs</string>
 			<key>UTTypeDescription</key>
-			<string>MuseScore Stand-alone File</string>
+			<string>Nzumari Studio Stand-alone Score</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -84,7 +84,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>org.musescore.mscz,</string>
 			<key>UTTypeDescription</key>
-			<string>MuseScore Backup File</string>
+			<string>Nzumari Studio Backup Score</string>
 			<key>UTTypeIconFile</key>
 			<string>MsczIcon.icns</string>
 			<key>UTTypeConformsTo</key>
@@ -109,7 +109,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MuseScore File</string>
+			<string>Nzumari Studio Score</string>
 			<key>CFBundleTypeIconFile</key>
 			<string>MsczIcon.icns</string>
 			<key>LSItemContentTypes</key>
@@ -129,7 +129,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MuseScore Uncompressed File</string>
+			<string>Nzumari Studio Score (uncompressed)</string>
 			<key>CFBundleTypeIconFile</key>
 			<string>MscxIcon.icns</string>
 			<key>LSItemContentTypes</key>
@@ -149,7 +149,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MuseScore Stand-alone File</string>
+			<string>Nzumari Studio Stand-alone Score</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.musescore.mscs</string>
@@ -167,7 +167,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MuseScore Backup File</string>
+			<string>Nzumari Studio Backup Score</string>
 			<key>CFBundleTypeIconFile</key>
 			<string>MsczIcon.icns</string>
 			<key>LSItemContentTypes</key>
@@ -187,7 +187,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>MuseScore Uncompressed Backup File</string>
+			<string>Nzumari Studio Uncompressed Backup Score</string>
 			<key>CFBundleTypeIconFile</key>
 			<string>MscxIcon.icns</string>
 			<key>LSItemContentTypes</key>
