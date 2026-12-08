@@ -2,12 +2,6 @@ name: Nzumari Studio 4.7.8 — Windows x64
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - migration/musescore-4.7.8
-    paths:
-      - '**'
-      - '.github/workflows/windows-build.yml'
 
 permissions:
   contents: read
@@ -18,7 +12,7 @@ concurrency:
 
 jobs:
   build-windows:
-    name: Build MuseScore 4.7.8 baseline (MSVC 2022)
+    name: Build Nzumari Studio 4.7.8 (MSVC 2022)
     runs-on: windows-2022
     timeout-minutes: 360
 
