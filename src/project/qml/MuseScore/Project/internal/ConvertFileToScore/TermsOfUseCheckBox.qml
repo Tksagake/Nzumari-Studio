@@ -33,7 +33,7 @@ CheckBox {
 
     //: %1 is the "Contact Nzumari support" link
     readonly property string agreementText: qsTrc("project/convert",
-                                                  "I confirm my use doesn’t infringe anyone’s copyright or other rights. "
+                                                  "I confirm my use doesn’t infringe anyone’s copyright or other rights. " +
                                                   "For assistance, contact %1.")
 
     text: root.agreementText.arg("<a href=\"" + root.termsOfUseUrl + "\">" + root.termsOfUseText + "</a>")

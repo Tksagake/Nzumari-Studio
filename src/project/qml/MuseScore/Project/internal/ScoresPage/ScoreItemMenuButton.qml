@@ -38,8 +38,10 @@ FlatButton {
     property int menuAlign: 0
 
     signal openRequested()
+    signal viewOnlineRequested()
     signal revealInFileBrowserRequested()
     signal removeFromRecentFilesRequested()
+    signal deleteScoreRequested()
 
     function show(position, item) {
         let target = item ? item : root

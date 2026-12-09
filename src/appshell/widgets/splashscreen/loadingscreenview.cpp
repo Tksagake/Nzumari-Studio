@@ -24,6 +24,7 @@
 
 #include <QApplication>
 #include <QPainter>
+#include <QPixmap>
 #include <QScreen>
 #include <QSvgRenderer>
 
@@ -32,6 +33,7 @@
 using namespace mu::appshell;
 
 static const QString imagePath(":/resources/LoadingScreen.svg");
+static const QString logoPath(":/resources/LoadingScreenLogo.png");
 
 static constexpr QSize loadingScreenSize(800, 380);
 
@@ -68,6 +70,17 @@ void LoadingScreenView::draw(QPainter* painter)
 
     // Draw background
     m_backgroundRenderer->render(painter);
+
+    // Draw logo (wordmark PNG, aspect-preserved, centered)
+    QPixmap logo(logoPath);
+    if (!logo.isNull()) {
+        constexpr QRectF logoRect(0.0, 0.0, loadingScreenSize.width() - 60, loadingScreenSize.height() - 50);
+        QSizeF scaled = QSizeF(logo.size()).scaled(logoRect.size(), Qt::KeepAspectRatio);
+        QRectF targetRect((loadingScreenSize.width() - scaled.width()) / 2.0,
+                          (loadingScreenSize.height() - scaled.height()) / 2.0,
+                          scaled.width(), scaled.height());
+        painter->drawPixmap(targetRect, logo, QRectF(logo.rect()));
+    }
 
     // Draw message
     QFont font(QString::fromStdString(uiConfiguration()->fontFamily()));

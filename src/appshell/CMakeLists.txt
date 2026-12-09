@@ -65,6 +65,7 @@ qt_add_resources(appshell appshell_resources
         /
     FILES
         resources/LoadingScreen.svg
+        resources/LoadingScreenLogo.png
                             resources/win_opengl_buglist.json
 )
 
