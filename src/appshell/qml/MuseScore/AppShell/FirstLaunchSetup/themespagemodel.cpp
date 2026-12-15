@@ -71,7 +71,8 @@ QVariantList ThemesPageModel::generalThemes() const
     QVariantList result;
 
     for (const ThemeInfo& theme: allThemes()) {
-        if (theme.codeKey == LIGHT_THEME_CODE || theme.codeKey == DARK_THEME_CODE) {
+        if (theme.codeKey == LIGHT_THEME_CODE || theme.codeKey == DARK_THEME_CODE
+            || theme.codeKey == OBSIDIAN_THEME_CODE) {
             result << ThemeConverter::toMap(theme);
         }
     }
@@ -130,18 +131,7 @@ QStringList ThemesPageModel::accentColors() const
 {
     QStringList colors = uiConfiguration()->possibleAccentColors();
 
-    const QStringList brandColors {
-        QStringLiteral("#173B30"),
-        QStringLiteral("#F4F0E6"),
-        QStringLiteral("#C6A66B"),
-        QStringLiteral("#702F3B")
-    };
 
-    for (const QString& color : brandColors) {
-        if (!colors.contains(color, Qt::CaseInsensitive)) {
-            colors.prepend(color);
-        }
-    }
 
     return colors;
 }
