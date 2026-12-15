@@ -81,6 +81,7 @@ FocusScope {
             implicitWidth: 36
 
             color: root.checked ? ui.theme.accentColor : ui.theme.buttonColor
+            opacity: ui.theme.buttonOpacityNormal
 
             border.width: ui.theme.borderWidth
             border.color: ui.theme.strokeColor
@@ -108,7 +109,7 @@ FocusScope {
                 height: parent.height - margins * 2
 
                 radius: width / 2
-                color: "#FFFFFF"
+                color: ui.theme.whiteColor
 
                 Behavior on x {
                     NumberAnimation {
@@ -128,6 +129,27 @@ FocusScope {
             horizontalAlignment: Text.AlignLeft
             wrapMode: Text.WordWrap
         }
+
+        states: [
+            State {
+                name: "HOVERED"
+                when: mouseArea.containsMouse && !mouseArea.pressed
+
+                PropertyChanges {
+                    target: buttonBackground
+                    opacity: ui.theme.buttonOpacityHover
+                }
+            },
+            State {
+                name: "PRESSED"
+                when: mouseArea.containsMouse && mouseArea.pressed
+
+                PropertyChanges {
+                    target: buttonBackground
+                    opacity: ui.theme.buttonOpacityHit
+                }
+            }
+        ]
     }
 
     MouseArea {
