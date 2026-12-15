@@ -407,7 +407,10 @@ ThemeList UiConfiguration::themes() const
 
 QStringList UiConfiguration::possibleAccentColors() const
 {
+    // Keep the Nzumari theme accents selectable so the active default is
+    // represented in the palette and remains visibly selected in Preferences.
     static const QStringList lightAccentColors {
+        "#173B30", // Nzumari forest green
         "#F28585",
         "#EDB17A",
         "#E0CC87",
@@ -418,6 +421,8 @@ QStringList UiConfiguration::possibleAccentColors() const
     };
 
     static const QStringList darkAccentColors {
+        "#A8D5B5", // Nzumari dark-theme accent
+        "#9BD4AC", // Nzumari Obsidian accent
         "#F25555",
         "#E1720B",
         "#AC8C1A",
