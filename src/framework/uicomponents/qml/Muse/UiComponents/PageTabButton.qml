@@ -77,7 +77,8 @@ RadioDelegate {
 
         border.color: navCtrl.highlight ? ui.theme.fontPrimaryColor
                       : (root.hovered && !root.checked ? ui.theme.accentColor : ui.theme.strokeColor)
-        border.width: navCtrl.highlight ? ui.theme.navCtrlBorderWidth : ui.theme.borderWidth
+        border.width: navCtrl.highlight ? ui.theme.navCtrlBorderWidth
+                      : (root.hovered && !root.checked ? Math.max(ui.theme.borderWidth, 1) : 0)
 
         Rectangle {
             id: line

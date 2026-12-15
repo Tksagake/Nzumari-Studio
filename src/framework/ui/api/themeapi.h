@@ -275,6 +275,16 @@ public:
 
     bool isDark() const;
 
+    /** APIDOC
+     * @method
+     * Returns a text color that is readable on the given background color.
+     * `preferredColor` is returned when it already contrasts well with
+     * `background`; otherwise black or white (whichever reads better) is
+     * returned instead. Use whenever text or icons are painted over an
+     * accent-colored or otherwise saturated surface.
+     */
+    Q_INVOKABLE QColor textColorOn(const QColor& background, const QColor& preferredColor) const;
+
     QColor backgroundPrimaryColor() const;
     QColor backgroundSecondaryColor() const;
     QColor backgroundTertiaryColor() const;

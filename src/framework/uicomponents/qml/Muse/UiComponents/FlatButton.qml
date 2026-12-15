@@ -70,7 +70,6 @@ FocusScope {
     property bool toolTipShowLocked: false
 
     property font iconFont: ui.theme.iconsFont
-    property color iconColor: ui.theme.fontPrimaryColor
     property font textFont: ui.theme.bodyFont
 
     property bool transparent: false
@@ -80,6 +79,13 @@ FocusScope {
         transparent ? "transparent" : accentButton ? accentColor : ui.theme.buttonColor
     property color hoverHitColor: accentButton ? accentColor : ui.theme.buttonColor
     property color accentColor: ui.theme.accentColor
+
+    // Text/icons on an accent-filled button need contrast against the accent
+    // color itself, not the theme font color: dark green accents would
+    // otherwise swallow dark text.
+    property color iconColor: accentButton
+                              ? ui.theme.textColorOn(accentColor, ui.theme.fontPrimaryColor)
+                              : ui.theme.fontPrimaryColor
 
     property bool isNarrow: buttonType === FlatButton.Horizontal
     property real margins: isNarrow ? 12 : 16
@@ -183,7 +189,7 @@ FocusScope {
             opacity: ui.theme.buttonOpacityNormal
 
             radius: root.backgroundRadius
-            border.width: ui.theme.borderWidth
+            border.width: mouseArea.containsMouse && root.enabled ? Math.max(ui.theme.borderWidth, 1) : ui.theme.borderWidth
             border.color: mouseArea.containsMouse && root.enabled ? ui.theme.accentColor : ui.theme.strokeColor
 
             NavigationFocusBorder {
@@ -253,6 +259,7 @@ FocusScope {
                 textFormat: root.textFormat
                 wrapMode: Text.Wrap
                 maximumLineCount: root.maximumLineCount
+                color: root.iconColor
                 visible: !isEmpty && root.buttonType != FlatButton.IconOnly
             }
         }
@@ -281,6 +288,7 @@ FocusScope {
                 textFormat: root.textFormat
                 wrapMode: Text.Wrap
                 maximumLineCount: root.maximumLineCount
+                color: root.iconColor
                 visible: !isEmpty
             }
         }

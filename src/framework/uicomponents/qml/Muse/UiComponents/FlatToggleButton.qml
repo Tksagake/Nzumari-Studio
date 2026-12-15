@@ -76,6 +76,8 @@ FocusScope {
     StyledIconLabel {
         id: buttonIcon
         anchors.fill: parent
+
+        color: ui.theme.textColorOn(backgroundRect.color, ui.theme.fontPrimaryColor)
     }
 
     MouseArea {

@@ -124,6 +124,8 @@ FocusScope {
             id: label
             visible: !isEmpty
 
+            color: ui.theme.textColorOn(buttonBackground.color, ui.theme.fontPrimaryColor)
+
             Layout.fillWidth: true
 
             horizontalAlignment: Text.AlignLeft

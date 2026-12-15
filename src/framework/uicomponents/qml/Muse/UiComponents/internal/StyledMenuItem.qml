@@ -62,6 +62,14 @@ ListItemBlank {
     implicitHeight: 32
 
     hoverHitColor: ui.theme.accentColor
+
+    // The item paints the accent color when hovered or selected, so text and
+    // icons must stay readable against it.
+    readonly property color contentColor:
+        (mouseArea.containsMouse || isSelected)
+        ? ui.theme.textColorOn(hoverHitColor, ui.theme.fontPrimaryColor)
+        : ui.theme.fontPrimaryColor
+
     enabled: (Boolean(modelData) && modelData.enabled !== undefined) ? Boolean(modelData.enabled) : true // default true
 
     isSelected: subMenuShowed || (itemPrv.isSelectable && itemPrv.isSelected) || navigation.highlight
@@ -202,7 +210,7 @@ ListItemBlank {
             id: secondaryIconLabel
             Layout.alignment: Qt.AlignLeft
             Layout.preferredWidth: root.wideIcon ? 32 : 16
-            color: root.modelData?.iconColor || ui.theme.fontPrimaryColor
+            color: root.modelData?.iconColor || root.contentColor
             iconCode: root.modelData?.icon ?? IconCode.NONE
             visible: root.iconAndCheckMarkMode === StyledMenuItem.ShowBoth
         }
@@ -211,6 +219,8 @@ ListItemBlank {
             id: titleLabel
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignLeft
+
+            color: root.contentColor
 
             text: itemPrv.titleWithMnemonicUnderline
 
@@ -222,6 +232,7 @@ ListItemBlank {
             Layout.alignment: Qt.AlignRight
             text: itemPrv.shortcuts
             horizontalAlignment: Text.AlignRight
+            color: root.contentColor
             visible: !itemPrv.hasShortcuts || (root.reserveSpaceForShortcutsOrSubmenuIndicator)
         }
 

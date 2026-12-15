@@ -167,6 +167,7 @@ RadioDelegate {
             StyledIconLabel {
                 iconCode: root.iconCode
                 font.pixelSize: root.iconFontSize
+                color: ui.theme.textColorOn(root.checked ? root.checkedColor : root.normalColor, ui.theme.fontPrimaryColor)
             }
         }
 
@@ -176,6 +177,7 @@ RadioDelegate {
             StyledTextLabel {
                 text: root.text
                 maximumLineCount: 1
+                color: ui.theme.textColorOn(root.checked ? root.checkedColor : root.normalColor, ui.theme.fontPrimaryColor)
             }
         }
     }

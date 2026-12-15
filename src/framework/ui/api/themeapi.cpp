@@ -34,6 +34,9 @@
 #include <QLineEdit>
 #include <QVariant>
 
+#include <algorithm>
+#include <cmath>
+
 #include <math.h>
 
 #include "log.h"
@@ -160,6 +163,39 @@ void ThemeApi::update()
 bool ThemeApi::isDark() const
 {
     return configuration()->isDarkMode();
+}
+
+QColor ThemeApi::textColorOn(const QColor& background, const QColor& preferredColor) const
+{
+    auto relativeLuminance = [](const QColor& c) {
+        auto channel = [](qreal v) {
+            return v <= 0.03928 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * channel(c.redF()) + 0.7152 * channel(c.greenF()) + 0.0722 * channel(c.blueF());
+    };
+
+    auto contrast = [&](const QColor& c) {
+        qreal l1 = relativeLuminance(c);
+        qreal l2 = relativeLuminance(background);
+        if (l1 < l2) {
+            std::swap(l1, l2);
+        }
+        return (l1 + 0.05) / (l2 + 0.05);
+    };
+
+    QColor best = preferredColor;
+    qreal bestContrast = contrast(preferredColor);
+
+    const QColor candidates[] = { QColor(Qt::white), QColor(0x11, 0x11, 0x11) };
+    for (const QColor& candidate : candidates) {
+        qreal candidateContrast = contrast(candidate);
+        if (candidateContrast > bestContrast) {
+            bestContrast = candidateContrast;
+            best = candidate;
+        }
+    }
+
+    return best;
 }
 
 QColor ThemeApi::backgroundPrimaryColor() const
