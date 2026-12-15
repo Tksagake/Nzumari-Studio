@@ -46,6 +46,23 @@ Item {
         order: 8
     }
 
+    // Keep the status bar visually distinct from the notation workspace while
+    // using the active theme's surface and separator colours.
+    Rectangle {
+        anchors.fill: parent
+        color: ui.theme.backgroundSecondaryColor
+        z: -1
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        height: 1
+        color: ui.theme.strokeColor
+        z: 1
+    }
+
     NavigationPanel {
         id: navPanel
         name: "NotationStatusBar"
@@ -67,11 +84,11 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: 12
         anchors.right: parent.right
-        anchors.rightMargin: 4
+        anchors.rightMargin: 12
 
         height: parent.height
 
-        spacing: 4
+        spacing: 8
 
         PlaybackLoadingInfo {
             id: playbackLoadingInfo
@@ -88,11 +105,11 @@ Item {
             }
         }
 
-        SeparatorLine { 
+        SeparatorLine {
             Layout.leftMargin: 2
             Layout.rightMargin: 2
             orientation: Qt.Vertical
-            visible: playbackLoadingInfo.visible 
+            visible: playbackLoadingInfo.visible
         }
 
         StyledTextLabel {
@@ -111,7 +128,7 @@ Item {
             id: onlineSoundsStatusView
 
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredHeight: 28
+            Layout.preferredHeight: 30
 
             enabled: !root.viewOnly
 
@@ -124,7 +141,7 @@ Item {
         FlatButton {
             id: workspaceControl
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredHeight: 28
+            Layout.preferredHeight: 30
 
             text: model.currentWorkspaceItem.title
             icon: IconCode.WORKSPACE
@@ -157,7 +174,7 @@ Item {
         ConcertPitchControl {
             id: concertPitchControl
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredHeight: 28
+            Layout.preferredHeight: 30
 
             text: model.concertPitchItem.title
             icon: model.concertPitchItem.icon
