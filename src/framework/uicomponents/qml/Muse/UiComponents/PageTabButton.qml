@@ -75,7 +75,8 @@ RadioDelegate {
         color: ui.theme.backgroundPrimaryColor
         opacity: ui.theme.buttonOpacityNormal
 
-        border.color: navCtrl.highlight ? ui.theme.fontPrimaryColor : ui.theme.strokeColor
+        border.color: navCtrl.highlight ? ui.theme.fontPrimaryColor
+                      : (root.hovered && !root.checked ? ui.theme.accentColor : ui.theme.strokeColor)
         border.width: navCtrl.highlight ? ui.theme.navCtrlBorderWidth : ui.theme.borderWidth
 
         Rectangle {
