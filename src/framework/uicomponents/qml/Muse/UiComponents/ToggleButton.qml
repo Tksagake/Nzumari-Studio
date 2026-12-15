@@ -130,27 +130,29 @@ FocusScope {
             wrapMode: Text.WordWrap
         }
 
-        states: [
-            State {
-                name: "HOVERED"
-                when: mouseArea.containsMouse && !mouseArea.pressed
 
-                PropertyChanges {
-                    target: buttonBackground
-                    opacity: ui.theme.buttonOpacityHover
-                }
-            },
-            State {
-                name: "PRESSED"
-                when: mouseArea.containsMouse && mouseArea.pressed
-
-                PropertyChanges {
-                    target: buttonBackground
-                    opacity: ui.theme.buttonOpacityHit
-                }
-            }
-        ]
     }
+
+    states: [
+        State {
+            name: "HOVERED"
+            when: mouseArea.containsMouse && !mouseArea.pressed
+
+            PropertyChanges {
+                target: buttonBackground
+                opacity: ui.theme.buttonOpacityHover
+            }
+        },
+        State {
+            name: "PRESSED"
+            when: mouseArea.containsMouse && mouseArea.pressed
+
+            PropertyChanges {
+                target: buttonBackground
+                opacity: ui.theme.buttonOpacityHit
+            }
+        }
+    ]
 
     MouseArea {
         id: mouseArea
