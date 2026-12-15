@@ -129,11 +129,7 @@ void ThemesPageModel::setCurrentThemeCode(const QString& themeCode)
 
 QStringList ThemesPageModel::accentColors() const
 {
-    QStringList colors = uiConfiguration()->possibleAccentColors();
-
-
-
-    return colors;
+    return uiConfiguration()->possibleAccentColors();
 }
 
 int ThemesPageModel::currentAccentColorIndex() const
