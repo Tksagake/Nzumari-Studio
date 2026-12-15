@@ -184,7 +184,7 @@ FocusScope {
 
             radius: root.backgroundRadius
             border.width: ui.theme.borderWidth
-            border.color: ui.theme.strokeColor
+            border.color: mouseArea.containsMouse && root.enabled ? ui.theme.accentColor : ui.theme.strokeColor
 
             NavigationFocusBorder {
                 navigationCtrl: navCtrl
