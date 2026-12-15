@@ -69,7 +69,7 @@ Rectangle {
             PropertyChanges {
                 target: root
                 color: ui.theme.buttonColor
-                opacity: 0.5
+                opacity: ui.theme.buttonOpacityHover
             }
         }
     ]
