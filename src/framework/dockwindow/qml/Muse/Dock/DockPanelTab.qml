@@ -56,6 +56,7 @@ StyledTabButton {
 
             horizontalAlignment: Qt.AlignLeft
             font: root.isCurrent ? ui.theme.bodyBoldFont : ui.theme.bodyFont
+            color: root.isCurrent ? ui.theme.fontPrimaryColor : ui.theme.fontSecondaryColor
 
             text: root.text
         }
@@ -92,8 +93,18 @@ StyledTabButton {
 
                 PropertyChanges {
                     target: backgroundRect
-                    color: ui.theme.backgroundPrimaryColor
+                    color: ui.theme.backgroundTertiaryColor
                     opacity: ui.theme.buttonOpacityHover
+                }
+            },
+
+            State {
+                name: "PRESSED"
+                when: root.down && !root.isCurrent
+
+                PropertyChanges {
+                    target: backgroundRect
+                    color: ui.theme.backgroundQuarternaryColor
                 }
             },
 
@@ -104,9 +115,21 @@ StyledTabButton {
                 PropertyChanges {
                     target: backgroundRect
                     color: ui.theme.backgroundPrimaryColor
+                    opacity: 1
                 }
             }
         ]
+    }
+
+    // A clear accent marker makes the active panel tab easy to identify
+    // without tinting the entire tab or changing the dock's content surface.
+    Rectangle {
+        anchors.left: root.left
+        anchors.right: root.right
+        anchors.bottom: root.bottom
+        height: 2
+        color: ui.theme.accentColor
+        visible: root.isCurrent
     }
 
     Rectangle {
