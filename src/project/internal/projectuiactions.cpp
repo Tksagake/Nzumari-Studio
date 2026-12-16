@@ -64,6 +64,20 @@ const UiActionList ProjectUiActions::m_actions = {
              TranslatableString("action", "Save &as…"),
              TranslatableString("action", "Save as")
              ),
+    UiAction("file-save-to-cloud",
+             mu::context::UiCtxAny,
+             mu::context::CTX_ANY,
+             TranslatableString("action", "Save to clo&ud…"),
+             TranslatableString("action", "Save to cloud"),
+             IconCode::Code::CLOUD_FILE
+             ),
+    UiAction("file-publish",
+             mu::context::UiCtxAny,
+             mu::context::CTX_ANY,
+             TranslatableString("action", "Publish to &Nzumari Cloud…"),
+             TranslatableString("action", "Publish to Nzumari Cloud"),
+             IconCode::Code::CLOUD_FILE
+             ),
     UiAction("file-save-a-copy",
              mu::context::UiCtxAny,
              mu::context::CTX_ANY,

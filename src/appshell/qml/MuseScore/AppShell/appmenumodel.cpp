@@ -204,6 +204,8 @@ MenuItem* AppMenuModel::makeFileMenu()
         makeSeparator(),
         makeMenuItem("file-save"),
         makeMenuItem("file-save-as"),
+        makeMenuItem("file-save-to-cloud"),
+        makeMenuItem("file-publish"),
         makeMenu(TranslatableString("appshell/menu/file", "Save o&ther"), makeSaveOtherSubItems()),
         makeSeparator(),
         makeMenuItem("file-convert-to-score"),
