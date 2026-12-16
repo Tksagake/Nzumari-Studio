@@ -30,6 +30,7 @@
 #include <QMimeDatabase>
 #include <QMimeType>
 #include <QRandomGenerator>
+#include <QSysInfo>
 #include <QRegularExpression>
 
 #include "clouderrors.h"
@@ -333,6 +334,12 @@ static QHttpMultiPartPtr makeMultiPartForScoreUpload(QIODevice* scoreData, int s
     licensePart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"license\""));
     licensePart.setBody(licence.toUtf8());
     multiPart->append(licensePart);
+
+    // Device label for the Nzumari Cloud commit history (who/which machine saved this).
+    QHttpPart deviceLabelPart;
+    deviceLabelPart.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"device_label\""));
+    deviceLabelPart.setBody(QSysInfo::machineHostName().toUtf8());
+    multiPart->append(deviceLabelPart);
 
     return multiPart;
 }
