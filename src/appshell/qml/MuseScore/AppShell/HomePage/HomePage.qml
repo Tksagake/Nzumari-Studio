@@ -27,6 +27,7 @@ import QtQuick
 import Muse.Ui
 import Muse.UiComponents
 import Muse.Dock
+import Muse.Cloud
 
 import MuseScore.Project
 
@@ -64,6 +65,7 @@ DockPage {
         case "scores": root.central = scoresComp; break
         case "plugins": root.central = extensionsComp; break // backward compatibility
         case "extensions": root.central = extensionsComp; break
+        case "account": root.central = accountComp; break
         }
     }
 
@@ -117,6 +119,12 @@ DockPage {
         id: extensionsComp
 
         PluginsPage {}
+    }
+
+    Component {
+        id: accountComp
+
+        AccountPage {}
     }
 
 }
