@@ -45,7 +45,7 @@ void PublishToolBarModel::load()
     };
 
     addItem("print");
-    addItem("file-publish", muse::TranslatableString("project/save", "Save this score and its audio on Nzumari Cloud"));
+    addItem("file-save-to-cloud", muse::TranslatableString("project/save", "Save this score and its audio on Nzumari Cloud"));
     addItem("file-export");
 
     setItems(items);

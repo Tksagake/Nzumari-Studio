@@ -153,7 +153,6 @@ private:
         }
     };
 
-    void publish();
     void shareAudio(const AudioFile& existingAudio);
     void shareAudio() { shareAudio(AudioFile()); }
     void uploadAudioToAudioCom(const AudioFile& audio, const INotationProjectPtr& project, const CloudAudioInfo& info);
@@ -228,7 +227,6 @@ private:
     bool m_isProjectSaving = false;
     bool m_isProjectClosing = false;
     bool m_isProjectProcessing = false;
-    bool m_isProjectPublishing = false;
     bool m_isProjectUploading = false;
     bool m_isAudioSharing = false;
     bool m_isProjectDownloading = false;

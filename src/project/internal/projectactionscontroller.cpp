@@ -86,9 +86,6 @@ void ProjectActionsController::init()
     dispatcher()->reg(this, "file-save-to-cloud", [this]() { saveProject(SaveMode::Save, SaveLocationType::Cloud); });
     dispatcher()->reg(this, "file-save-at", [this](const ActionData& args) { saveProjectAt(args); });
 
-    dispatcher()->reg(this, "file-publish", this, &ProjectActionsController::publish);
-
-
     dispatcher()->reg(this, "file-export", this, &ProjectActionsController::exportScore);
     dispatcher()->reg(this, "file-convert-to-score", this, &ProjectActionsController::convertFileToScore);
 
@@ -141,7 +138,7 @@ bool ProjectActionsController::canReceiveAction(const ActionCode& code) const
     }
 
     if (m_isProjectUploading) {
-        if (code == "file-save-to-cloud" || code == "file-publish") {
+        if (code == "file-save-to-cloud") {
             return false;
         }
     }
@@ -844,36 +841,6 @@ bool ProjectActionsController::saveProject(SaveMode saveMode, SaveLocationType s
     }
 
     return saveProjectAt(response.val, saveMode, force);
-}
-
-void ProjectActionsController::publish()
-{
-    if (m_isProjectPublishing) {
-        return;
-    }
-
-    m_isProjectPublishing = true;
-    DEFER {
-        m_isProjectPublishing = false;
-    };
-
-    Ret ret = canSaveProject();
-    if (!ret) {
-        askIfUserAgreesToSaveProjectWithErrors(ret, SaveLocationType::Cloud);
-        return;
-    }
-
-    auto project = currentNotationProject();
-
-    RetVal<CloudProjectInfo> info = openSaveProjectScenario()->askPublishLocation(project);
-    if (!info.ret) {
-        return;
-    }
-
-    AudioFile audio = exportMp3(project->masterNotation()->notation());
-    if (audio.isValid()) {
-        uploadProject(info.val, audio, /*openEditUrl=*/ true, /*publishMode=*/ true);
-    }
 }
 
 void ProjectActionsController::shareAudio(const AudioFile& existingAudio)
