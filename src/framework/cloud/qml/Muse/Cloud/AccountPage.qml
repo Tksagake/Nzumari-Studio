@@ -83,6 +83,7 @@ FocusScope {
 
         // Single cloud (Nzumari Cloud): center one card instead of a left-aligned grid.
         anchors.top: pageTitle.bottom
+        anchors.bottom: parent.bottom
         anchors.topMargin: prv.sideMargin
         anchors.horizontalCenter: parent.horizontalCenter
         width: 524 // one cell: 500 card + 24 spacing
