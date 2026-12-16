@@ -247,7 +247,7 @@ async::Promise<Ret> ConvertFileToScoreScenario::ensureAuthorization()
             return resolve(make_ok());
         }
 
-        std::string dialogText = muse::trc("project/convert", "Log in or create a free account on MuseScore.com to convert a file.");
+        std::string dialogText = muse::trc("project/convert", "Log in or create a free account on Nzumari Cloud to convert a file.");
 
         UriQuery query("muse://cloud/requireauthorization");
         query.addParam("text", Val(dialogText));
@@ -423,7 +423,7 @@ void ConvertFileToScoreScenario::showValidationError(const Ret& ret)
 
 void ConvertFileToScoreScenario::showCloudIsNotAvailableError()
 {
-    interactive()->warning(muse::trc("project/convert", "Unable to connect to MuseScore.com"),
+    interactive()->warning(muse::trc("project/convert", "Unable to connect to Nzumari Cloud"),
                            muse::trc("project/convert",
                                      "An internet connection is required for file conversion. Please check your internet connection or try again later."),
                            { interactive()->buttonData(IInteractive::Button::Ok) });
@@ -618,13 +618,13 @@ void ConvertFileToScoreScenario::showUploadFailedNotification(const ConvertInput
 void ConvertFileToScoreScenario::showPollingFailureNotification()
 {
     toastService()->showWarning(
-        muse::trc("project/convert", "We’re having trouble connecting to MuseScore.com."),
+        muse::trc("project/convert", "We’re having trouble connecting to Nzumari Cloud."),
         muse::trc("project/convert", "We’ll keep trying intermittently."));
 }
 
 void ConvertFileToScoreScenario::showPollingGaveUpNotification()
 {
-    toastService()->show(muse::trc("project/convert", "Unable to connect to MuseScore.com"),
+    toastService()->show(muse::trc("project/convert", "Unable to connect to Nzumari Cloud"),
                          muse::trc("project/convert",
                                    "An internet connection is required for file conversion. Please check your internet connection or try again later."),
                          muse::ui::IconCode::Code::ERROR_FILLED, true,

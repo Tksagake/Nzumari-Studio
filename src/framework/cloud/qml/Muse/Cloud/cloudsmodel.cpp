@@ -223,9 +223,8 @@ void CloudsModel::load()
 
     m_clouds = {
 #ifdef MUSE_MODULE_CLOUD_MUSESCORECOM
-        museScoreComService()->authorization(),
+        museScoreComService()->authorization()
 #endif
-        audioComService()->authorization()
     };
 
     for (const IAuthorizationServicePtr& cloud : m_clouds) {

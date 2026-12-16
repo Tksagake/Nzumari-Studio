@@ -235,8 +235,8 @@ RetVal<CloudProjectInfo> OpenSaveProjectScenario::doAskCloudLocation(INotationPr
     }
 
     std::string dialogText = isPublishShare
-                             ? muse::trc("project/save", "Log in to MuseScore.com to save this score to the cloud.")
-                             : muse::trc("project/save", "Log in to MuseScore.com to publish this score.");
+                             ? muse::trc("project/save", "Log in to Nzumari Cloud to save this score to the cloud.")
+                             : muse::trc("project/save", "Log in to Nzumari Cloud to save this score to the cloud.");
     RetVal<Val> retVal = museScoreComService()->authorization()->ensureAuthorization(true, dialogText);
     if (!retVal.ret) {
         return retVal.ret;
@@ -357,11 +357,11 @@ bool OpenSaveProjectScenario::warnBeforePublishing(bool isPublishShare, cloud::V
     IInteractive::Options options = IInteractive::Option::WithIcon | IInteractive::Option::WithDontShowAgainCheckBox;
 
     if (isPublishShare) {
-        title = muse::trc("project/save", "Publish changes online?");
+        title = muse::trc("project/save", "Save changes online?");
         message = muse::trc("project/save", "We will need to generate a new MP3 for web playback.");
     } else if (visibility == cloud::Visibility::Public) {
-        title = muse::trc("project/save", "Publish this score online?"),
-        message = muse::trc("project/save", "All saved changes will be publicly visible on MuseScore.com. "
+        title = muse::trc("project/save", "Save this score publicly?"),
+        message = muse::trc("project/save", "All saved changes will be publicly visible on Nzumari Cloud. "
                                             "If you want to make frequent changes, we recommend saving this "
                                             "score privately until you’re ready to share it to the world.");
     } else {
@@ -390,7 +390,7 @@ bool OpenSaveProjectScenario::warnBeforeSavingToExistingPubliclyVisibleCloudProj
     };
 
     IInteractive::Result result = interactive()->warningSync(
-        muse::trc("project/save", "Publish changes online?"),
+        muse::trc("project/save", "Save changes online?"),
         muse::trc("project/save", "Your saved changes will be publicly visible. We will also "
                                   "need to generate a new MP3 for public playback."),
         buttons, int(IInteractive::Button::Ok));
@@ -401,7 +401,7 @@ bool OpenSaveProjectScenario::warnBeforeSavingToExistingPubliclyVisibleCloudProj
 Ret OpenSaveProjectScenario::warnCloudNotAvailableForUploading(bool isPublishShare) const
 {
     if (isPublishShare) {
-        interactive()->warningSync(muse::trc("project/save", "Unable to connect to MuseScore.com"),
+        interactive()->warningSync(muse::trc("project/save", "Unable to connect to Nzumari Cloud"),
                                    muse::trc("project/save", "Please check your internet connection or try again later."));
         return make_ret(Ret::Code::Cancel);
     }
@@ -436,48 +436,48 @@ static std::string cloudStatusCodeErrorMessage(const Ret& ret, bool withHelp = f
 
     switch (ret.code()) {
     case int(cloud::Err::Status400_InvalidRequest):
-        //: %1 will be replaced with the error code that MuseScore.com returned; this might contain english text
+        //: %1 will be replaced with the error code that Nzumari Cloud returned; this might contain english text
         //: that is deliberately not translated
-        message = muse::qtrc("project/cloud", "MuseScore.com returned an error code: %1.")
+        message = muse::qtrc("project/cloud", "Nzumari Cloud returned an error code: %1.")
                   .arg("400 Invalid request").toStdString();
         break;
     case int(cloud::Err::Status401_AuthorizationRequired):
-        //: %1 will be replaced with the error code that MuseScore.com returned; this might contain english text
+        //: %1 will be replaced with the error code that Nzumari Cloud returned; this might contain english text
         //: that is deliberately not translated
-        message = muse::qtrc("project/cloud", "MuseScore.com returned an error code: %1.")
+        message = muse::qtrc("project/cloud", "Nzumari Cloud returned an error code: %1.")
                   .arg("401 Authorization required").toStdString();
         break;
     case int(cloud::Err::Status422_ValidationFailed):
-        //: %1 will be replaced with the error code that MuseScore.com returned; this might contain english text
+        //: %1 will be replaced with the error code that Nzumari Cloud returned; this might contain english text
         //: that is deliberately not translated
-        message = muse::qtrc("project/cloud", "MuseScore.com returned an error code: %1.")
+        message = muse::qtrc("project/cloud", "Nzumari Cloud returned an error code: %1.")
                   .arg("422 Validation failed").toStdString();
         break;
     case int(cloud::Err::Status429_RateLimitExceeded):
-        //: %1 will be replaced with the error code that MuseScore.com returned; this might contain english text
+        //: %1 will be replaced with the error code that Nzumari Cloud returned; this might contain english text
         //: that is deliberately not translated
-        message = muse::qtrc("project/cloud", "MuseScore.com returned an error code: %1.")
+        message = muse::qtrc("project/cloud", "Nzumari Cloud returned an error code: %1.")
                   .arg("429 Rate limit exceeded").toStdString();
         break;
     case int(cloud::Err::Status500_InternalServerError):
-        //: %1 will be replaced with the error code that MuseScore.com returned; this might contain english text
+        //: %1 will be replaced with the error code that Nzumari Cloud returned; this might contain english text
         //: that is deliberately not translated
-        message = muse::qtrc("project/cloud", "MuseScore.com returned an error code: %1.")
+        message = muse::qtrc("project/cloud", "Nzumari Cloud returned an error code: %1.")
                   .arg("500 Internal server error").toStdString();
         break;
     case int(cloud::Err::UnknownStatusCode): {
         if (const auto status = ret.data<int>("status", -1); status != -1) {
-            //: %1 will be replaced with the error code that MuseScore.com returned, which is a number.
-            message = muse::qtrc("project/cloud", "MuseScore.com returned an unknown error code: %1.")
+            //: %1 will be replaced with the error code that Nzumari Cloud returned, which is a number.
+            message = muse::qtrc("project/cloud", "Nzumari Cloud returned an unknown error code: %1.")
                       .arg(status).toStdString();
         } else {
-            message = muse::trc("project/cloud", "MuseScore.com returned an unknown error code.");
+            message = muse::trc("project/cloud", "Nzumari Cloud returned an unknown error code.");
         }
     } break;
     }
 
     if (withHelp) {
-        message += "\n\n" + muse::trc("project/cloud", "Please try again later, or get help for this problem on MuseScore.com.");
+        message += "\n\n" + muse::trc("project/cloud", "Please try again later, or get help for this problem on Nzumari Cloud.");
     }
 
     return message;
@@ -496,7 +496,7 @@ void OpenSaveProjectScenario::showCloudOpenError(const Ret& ret) const
         message = muse::trc("project/cloud", "The file could not be downloaded to your disk.");
         break;
     case int(cloud::Err::Status403_AccountNotActivated):
-        message = muse::trc("project/cloud", "Your MuseScore.com account needs to be verified first. "
+        message = muse::trc("project/cloud", "Your Nzumari Cloud account needs to be verified first. "
                                              "Please activate your account via the link in the activation email.");
         break;
     case int(cloud::Err::Status403_NotOwner):
@@ -563,7 +563,7 @@ Ret OpenSaveProjectScenario::showCloudSaveError(const Ret& ret, const CloudProje
 
     switch (ret.code()) {
     case int(cloud::Err::Status403_AccountNotActivated):
-        msg = muse::trc("project/cloud", "Your MuseScore.com account needs to be verified first. "
+        msg = muse::trc("project/cloud", "Your Nzumari Cloud account needs to be verified first. "
                                          "Please activate your account via the link in the activation email.");
         buttons = { okBtn };
         break;

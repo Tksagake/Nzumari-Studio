@@ -81,13 +81,11 @@ FocusScope {
     CloudsListView {
         id: view
 
+        // Single cloud (Nzumari Cloud): center one card instead of a left-aligned grid.
         anchors.top: pageTitle.bottom
         anchors.topMargin: prv.sideMargin
-        anchors.left: parent.left
-        anchors.leftMargin: prv.sideMargin - spacingBetweenColumns / 2
-        anchors.right: parent.right
-        anchors.rightMargin: prv.sideMargin - spacingBetweenColumns / 2
-        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: 524 // one cell: 500 card + 24 spacing
 
         model: cloudsModel
 

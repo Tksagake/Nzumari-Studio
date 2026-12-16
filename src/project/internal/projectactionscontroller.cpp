@@ -480,7 +480,7 @@ void ProjectActionsController::downloadAndOpenCloudProject(int scoreId, const QS
         return;
     }
 
-    std::string dialogText = muse::trc("project/save", "This score is hosted on MuseScore.com, an external service. Sign in to that service to open it.");
+    std::string dialogText = muse::trc("project/save", "This score is hosted on Nzumari Cloud. Sign in to Nzumari Cloud to open it.");
     Ret ret = museScoreComService()->authorization()->ensureAuthorization(false, dialogText).ret;
     if (!ret) {
         return;
@@ -573,7 +573,7 @@ Ret ProjectActionsController::openScoreFromMuseScoreCom(const QUrl& url)
     }
 
     // Ensure logged in
-    std::string dialogText = muse::trc("project/save", "This online score is hosted by MuseScore.com, an external service. Sign in there to open it.");
+    std::string dialogText = muse::trc("project/save", "This online score is hosted on Nzumari Cloud. Sign in to Nzumari Cloud to open it.");
     Ret ret = museScoreComService()->authorization()->ensureAuthorization(false, dialogText).ret;
     if (!ret) {
         return ret;
@@ -1018,7 +1018,7 @@ bool ProjectActionsController::saveProjectToCloud(CloudProjectInfo info, SaveMod
     if (!isCloudAvailable) {
         warnCloudIsNotAvailable();
     } else {
-        std::string dialogText = muse::trc("project/save", "This score is linked to an external MuseScore.com cloud account. Sign in to that service to save it.");
+        std::string dialogText = muse::trc("project/save", "This score is linked to a Nzumari Cloud account. Sign in to Nzumari Cloud to save it.");
         RetVal<Val> retVal = museScoreComService()->authorization()->ensureAuthorization(true, dialogText);
         if (!retVal.ret) {
             return false;

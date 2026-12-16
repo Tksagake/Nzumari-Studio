@@ -428,7 +428,7 @@ TEST_F(Project_ConvertFileToScoreScenarioTest, Init_PollingStatusChanged_ShowsTo
     // [GIVEN] The scenario is wired up to the service's channels
     m_scenario->init();
 
-    const std::string title = muse::trc("project/convert", "We’re having trouble connecting to MuseScore.com.");
+    const std::string title = muse::trc("project/convert", "We’re having trouble connecting to Nzumari Cloud.");
     const std::string text = muse::trc("project/convert", "We’ll keep trying intermittently.");
 
     // [THEN] The connectivity toast is shown exactly once
@@ -447,7 +447,7 @@ TEST_F(Project_ConvertFileToScoreScenarioTest, Init_PollingStatusChanged_GaveUp_
     // [GIVEN] The scenario is wired up to the service's channels
     m_scenario->init();
 
-    const std::string title = muse::trc("project/convert", "Unable to connect to MuseScore.com");
+    const std::string title = muse::trc("project/convert", "Unable to connect to Nzumari Cloud");
     const std::string text = muse::trc("project/convert",
                                        "An internet connection is required for file conversion. Please check your internet connection or try again later.");
 
@@ -780,7 +780,7 @@ TEST_F(Project_ConvertFileToScoreScenarioTest, ConvertFiles_ShowsError_WhenCloud
         return resolvedRetPromise(Ret(false));
     }));
 
-    const std::string title = muse::trc("project/convert", "Unable to connect to MuseScore.com");
+    const std::string title = muse::trc("project/convert", "Unable to connect to Nzumari Cloud");
     const std::string text = muse::trc("project/convert",
                                        "An internet connection is required for file conversion. Please check your internet connection or try again later.");
 
@@ -824,7 +824,7 @@ TEST_F(Project_ConvertFileToScoreScenarioTest, ConvertFiles_PromptsAuthorization
     ON_CALL(*m_authorization, userAuthorized())
     .WillByDefault(Return(ValCh<bool> { false, {} }));
 
-    const std::string dialogText = muse::trc("project/convert", "Log in or create a free account on MuseScore.com to convert a file.");
+    const std::string dialogText = muse::trc("project/convert", "Log in or create a free account on Nzumari Cloud to convert a file.");
 
     UriQuery expectedAuthQuery("muse://cloud/requireauthorization");
     expectedAuthQuery.addParam("text", Val(dialogText));
@@ -857,7 +857,7 @@ TEST_F(Project_ConvertFileToScoreScenarioTest, ConvertFiles_WithPaths_StopsWhenN
         return resolvedRetPromise(Ret(false));
     }));
 
-    const std::string title = muse::trc("project/convert", "Unable to connect to MuseScore.com");
+    const std::string title = muse::trc("project/convert", "Unable to connect to Nzumari Cloud");
     const std::string text = muse::trc("project/convert",
                                        "An internet connection is required for file conversion. Please check your internet connection or try again later.");
 
