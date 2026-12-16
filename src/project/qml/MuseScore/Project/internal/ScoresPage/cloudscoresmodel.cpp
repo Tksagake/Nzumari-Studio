@@ -274,6 +274,7 @@ void CloudScoresModel::loadItemsIfNecessary(std::optional<int> refreshPage)
             obj[CLOUD_VISIBILITY_KEY] = static_cast<int>(item.visibility);
             obj[CLOUD_VIEW_COUNT_KEY] = item.viewCount;
             obj[CLOUD_SHARED_KEY] = m_sharedWithMe;
+            obj[CLOUD_SYNC_STATUS_KEY] = static_cast<int>(computeSyncStatus(item.id, item.headRevisionId));
 
             beginInsertRows(QModelIndex(), insertAt, insertAt);
             m_items.insert(m_items.begin() + insertAt, obj);
@@ -332,6 +333,27 @@ bool CloudScoresModel::containsCloudScore(int scoreId) const
     }
 
     return false;
+}
+
+CloudScoresModel::CloudSyncStatus CloudScoresModel::computeSyncStatus(int scoreId, int headRevisionId) const
+{
+    const muse::io::path_t localPath = configuration()->cloudProjectPath(scoreId);
+
+    muse::RetVal<CloudProjectInfo> localInfo = mscMetaReader()->readCloudProjectInfo(localPath);
+    if (!localInfo.ret) {
+        return CloudSyncStatus::NotDownloaded;
+    }
+
+    const int localRevisionId = localInfo.val.revisionId;
+    if (localRevisionId <= 0) {
+        return CloudSyncStatus::NotDownloaded;
+    }
+
+    if (headRevisionId > 0 && localRevisionId < headRevisionId) {
+        return CloudSyncStatus::Outdated;
+    }
+
+    return CloudSyncStatus::Synced;
 }
 
 std::vector<QVariantMap> CloudScoresModel::buildWatchedItems(const std::unordered_set<int>& downloadedScoreIds) const

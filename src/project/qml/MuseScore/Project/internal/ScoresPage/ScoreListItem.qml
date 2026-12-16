@@ -280,6 +280,7 @@ ListItemBlank {
         isCreateNew: root.score.isCreateNew ?? false
         isNoResultsFound: root.score.isNoResultsFound ?? false
         isCloud: root.score.isCloud ?? false
+        cloudShared: root.score.cloudShared ?? false
         showRemoveFromRecentFiles: root.showRemoveFromRecentFiles
 
         readonly property bool isHovered: root.mouseArea.containsMouse

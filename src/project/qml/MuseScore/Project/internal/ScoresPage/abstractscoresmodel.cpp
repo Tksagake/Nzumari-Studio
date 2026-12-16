@@ -42,6 +42,7 @@ const QString AbstractScoresModel::CLOUD_SCORE_ID_KEY("scoreId");
 const QString AbstractScoresModel::CLOUD_VISIBILITY_KEY("cloudVisibility");
 const QString AbstractScoresModel::CLOUD_VIEW_COUNT_KEY("cloudViewCount");
 const QString AbstractScoresModel::CLOUD_SHARED_KEY("cloudShared");
+const QString AbstractScoresModel::CLOUD_SYNC_STATUS_KEY("cloudSyncStatus");
 
 AbstractScoresModel::AbstractScoresModel(QObject* parent)
     : QAbstractListModel(parent)

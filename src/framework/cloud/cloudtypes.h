@@ -151,6 +151,7 @@ struct ScoresList {
         QString thumbnailUrl;
         Visibility visibility = Visibility::Private;
         int viewCount = 0;
+        int headRevisionId = 0; //! main-branch head revision; 0 if the server did not report it
         std::optional<ScoreConversionInfo> conversion; //! set if the score originated from a conversion
     };
 

@@ -32,6 +32,7 @@
 
 #include "project/tests/mocks/convertfiletoscorescenariomock.h"
 #include "project/tests/mocks/deletecloudscorescenariomock.h"
+#include "project/tests/mocks/mscmetareadermock.h"
 #include "project/tests/mocks/projectconfigurationmock.h"
 #include "cloud/tests/mocks/authorizationservicemock.h"
 #include "cloud/tests/mocks/musescorecomservicemock.h"
@@ -118,11 +119,17 @@ protected:
         m_scenario = std::make_shared<NiceMock<ConvertFileToScoreScenarioMock> >();
         m_deleteScenario = std::make_shared<NiceMock<DeleteCloudScoreScenarioMock> >();
         m_configuration = std::make_shared<NiceMock<ProjectConfigurationMock> >();
+        m_mscMetaReader = std::make_shared<NiceMock<MscMetaReaderMock> >();
 
         m_model.museScoreComService.set(m_museScoreComService);
         m_model.convertFileToScoreScenario.set(m_scenario);
         m_model.deleteCloudScoreScenario.set(m_deleteScenario);
         m_model.configuration.set(m_configuration);
+        m_model.mscMetaReader.set(m_mscMetaReader);
+
+        //! NOTE: by default there is no local copy of any cloud score on disk
+        ON_CALL(*m_mscMetaReader, readCloudProjectInfo(_))
+        .WillByDefault(Return(muse::RetVal<CloudProjectInfo>::make_ret(int(muse::Ret::Code::UnknownError))));
 
         ON_CALL(*m_museScoreComService, authorization())
         .WillByDefault(Return(m_authorization));
@@ -221,6 +228,7 @@ protected:
     std::shared_ptr<ConvertFileToScoreScenarioMock> m_scenario;
     std::shared_ptr<DeleteCloudScoreScenarioMock> m_deleteScenario;
     std::shared_ptr<ProjectConfigurationMock> m_configuration;
+    std::shared_ptr<MscMetaReaderMock> m_mscMetaReader;
 };
 }
 

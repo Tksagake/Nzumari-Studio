@@ -75,6 +75,7 @@ protected:
     static const QString CLOUD_VISIBILITY_KEY;
     static const QString CLOUD_VIEW_COUNT_KEY;
     static const QString CLOUD_SHARED_KEY;
+    static const QString CLOUD_SYNC_STATUS_KEY;
 
     std::vector<QVariantMap> m_items;
 };

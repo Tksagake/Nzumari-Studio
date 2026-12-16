@@ -183,6 +183,8 @@ Item {
                 convertId: score.convertId ?? 0
                 uploadId: score.uploadId
                 isCloud: score.isCloud
+                cloudShared: score.cloudShared ?? false
+                cloudSyncStatus: score.cloudSyncStatus ?? 0
                 cloudScoreId: score.scoreId ?? 0
                 timeSinceModified: score.timeSinceModified ?? ""
                 showRemoveFromRecentFiles: root.allowRemoveFromRecentFiles

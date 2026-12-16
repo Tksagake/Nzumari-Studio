@@ -155,24 +155,16 @@ QVariant CloudsModel::cloudInfo(const QString& cloudCode) const
 
 QVariantList CloudsModel::visibilityModel(const QString& cloudCode) const
 {
+    // Nzumari Cloud only accommodates private scores: publication (making a
+    // score public) is done from the web dashboard, not from the Studio.
+    Q_UNUSED(cloudCode);
+
     QVariantList visibilityTypes;
 
-    QVariantMap publicVisibility;
-    publicVisibility.insert("value", int(Visibility::Public));
-    publicVisibility.insert("text", muse::qtrc("project/save", "Public"));
-    visibilityTypes.append(publicVisibility);
-
-    QVariantMap unlistedVisibility;
-    unlistedVisibility.insert("value", int(Visibility::Unlisted));
-    unlistedVisibility.insert("text", muse::qtrc("project/save", "Unlisted"));
-    visibilityTypes.append(unlistedVisibility);
-
-    if (cloudCode == cloud::MUSESCORE_COM_CLOUD_CODE) {
-        QVariantMap privateVisibility;
-        privateVisibility.insert("value", int(Visibility::Private));
-        privateVisibility.insert("text", muse::qtrc("project/save", "Private"));
-        visibilityTypes.append(privateVisibility);
-    }
+    QVariantMap privateVisibility;
+    privateVisibility.insert("value", int(Visibility::Private));
+    privateVisibility.insert("text", muse::qtrc("project/save", "Private"));
+    visibilityTypes.append(privateVisibility);
 
     return visibilityTypes;
 }
@@ -182,17 +174,17 @@ QVariant CloudsModel::dialogText(const QString& cloudCode, const QString& existi
     QVariantMap dialogTextMap;
 
     if (cloudCode == cloud::MUSESCORE_COM_CLOUD_CODE) {
-        dialogTextMap[prv::DIALOG_TITLE_TEXT] = muse::qtrc("project/save", "Publish to MuseScore.com");
+        dialogTextMap[prv::DIALOG_TITLE_TEXT] = muse::qtrc("project/save", "Save to Nzumari Cloud");
 
         if (!existingScoreOrAudioUrl.isEmpty()) {
             //: The text between `<a href=\"%1\">` and `</a>` will be a clickable link to the online score in question
             dialogTextMap[prv::REPLACE_BUTTON_TEXT] = muse::qtrc("project/save", "Replace the existing <a href=\"%1\">online score</a>")
                                                       .arg(existingScoreOrAudioUrl);
 
-            dialogTextMap[prv::NEW_BUTTON_TEXT] = muse::qtrc("project/save", "Publish as new online score");
+            dialogTextMap[prv::NEW_BUTTON_TEXT] = muse::qtrc("project/save", "Save as new online score");
         }
 
-        dialogTextMap[prv::SAVE_BUTTON_TEXT] = muse::qtrc("project/save", "Publish");
+        dialogTextMap[prv::SAVE_BUTTON_TEXT] = muse::qtrc("project/save", "Save");
 
         return dialogTextMap;
     } else if (cloudCode == cloud::AUDIO_COM_CLOUD_CODE) {

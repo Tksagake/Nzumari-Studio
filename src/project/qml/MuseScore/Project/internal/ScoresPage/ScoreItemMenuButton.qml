@@ -30,6 +30,7 @@ FlatButton {
     property bool isCreateNew: false
     property bool isNoResultsFound: false
     property bool isCloud: false
+    property bool cloudShared: false
     property bool showRemoveFromRecentFiles: false
     property alias isMenuOpened: menuLoader.isMenuOpened
     property bool isMenuOpenedByButton: menuLoader.isMenuOpened && menuLoader.parent === root
@@ -80,6 +81,10 @@ FlatButton {
             { id: "open", title: qsTrc("project", "Open") }
         ]
 
+        if (root.isCloud && !root.cloudShared) {
+            result.push({ id: "view-online", title: qsTrc("project", "View online"), icon: IconCode.OPEN_LINK })
+        }
+
         result.push({ id: "reveal-in-file-browser", title: root.revealInFileBrowserTitle })
 
         if (root.showRemoveFromRecentFiles) {
@@ -88,6 +93,13 @@ FlatButton {
 
         if (root.showRemoveFromRecentFiles) {
             result.push({ id: "remove-from-recent-files", title: qsTrc("project", "Remove from recent files list") })
+        }
+
+        // Only the score's owner can delete it; the server rejects deletion of
+        // shared-with-me scores, so don't offer it.
+        if (root.isCloud && !root.cloudShared) {
+            result.push({}) // separator
+            result.push({ id: "delete-score", title: qsTrc("project", "Delete score"), icon: IconCode.DELETE_TANK })
         }
 
         return result
@@ -111,11 +123,17 @@ FlatButton {
             case "open":
                 root.openRequested()
                 break
+            case "view-online":
+                root.viewOnlineRequested()
+                break
             case "reveal-in-file-browser":
                 root.revealInFileBrowserRequested()
                 break
             case "remove-from-recent-files":
                 root.removeFromRecentFilesRequested()
+                break
+            case "delete-score":
+                root.deleteScoreRequested()
                 break
             }
         }

@@ -43,6 +43,8 @@ FocusScope {
     property int convertId: 0
     property var uploadId: undefined
     property bool isCloud: false
+    property bool cloudShared: false
+    property int cloudSyncStatus: 0
     property int cloudScoreId: 0
     property bool showRemoveFromRecentFiles: false
 
@@ -207,6 +209,45 @@ FocusScope {
                     color: "#08000000"
                     cornerRadius: thumbnail.radius + glowRadius
                 }
+
+                // Divergence badge: local copy vs the cloud's head revision
+                Rectangle {
+                    anchors.top: parent.top
+                    anchors.left: parent.left
+                    anchors.margins: 6
+
+                    visible: root.isCloud && root.cloudSyncStatus !== 0
+
+                    width: syncBadgeRow.implicitWidth + 12
+                    height: syncBadgeRow.implicitHeight + 6
+                    radius: 2
+
+                    color: ui.theme.backgroundPrimaryColor
+                    border.color: ui.theme.strokeColor
+                    border.width: 1
+
+                    Row {
+                        id: syncBadgeRow
+
+                        anchors.centerIn: parent
+                        spacing: 4
+
+                        StyledIconLabel {
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 10
+                            iconCode: root.cloudSyncStatus === CloudScoresModel.CloudSyncStatus.Outdated
+                                      ? IconCode.SMALL_ARROW_UP : IconCode.ARROW_DOWN
+                        }
+
+                        StyledTextLabel {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.cloudSyncStatus === CloudScoresModel.CloudSyncStatus.Outdated
+                                  ? qsTrc("project", "Outdated")
+                                  : qsTrc("project", "Not downloaded")
+                            font: ui.theme.bodyFont
+                        }
+                    }
+                }
             }
 
             ScoreItemMenuButton {
@@ -228,6 +269,8 @@ FocusScope {
 
                 isCreateNew: root.isCreateNew
                 isNoResultsFound: root.isNoResultsFound
+                isCloud: root.isCloud
+                cloudShared: root.cloudShared
                 showRemoveFromRecentFiles: root.showRemoveFromRecentFiles
 
                 navigation.panel: root.navigation.panel
@@ -235,8 +278,10 @@ FocusScope {
                 navigation.column: root.navigation.column + 1
 
                 onOpenRequested: root.clicked()
+                onViewOnlineRequested: root.viewOnlineRequested(root.cloudScoreId)
                 onRevealInFileBrowserRequested: root.revealInFileBrowserRequested(root.path)
                 onRemoveFromRecentFilesRequested: root.removeFromRecentFilesRequested(root.path)
+                onDeleteScoreRequested: root.deleteScoreRequested(root.cloudScoreId, root.name)
             }
         }
 

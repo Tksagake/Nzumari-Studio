@@ -174,6 +174,80 @@ ScoresListView {
         },
 
         ScoresListView.ColumnItem {
+            id: syncColumn
+            header: qsTrc("project", "Sync")
+
+            width: function (parentWidth) {
+                let parentWidthExclusingSpacing = parentWidth - root.columns.length * root.view.columnSpacing;
+                return 0.14 * parentWidthExclusingSpacing
+            }
+
+            delegate: Item {
+                id: syncContainer
+
+                implicitWidth: syncRow.implicitWidth
+                implicitHeight: syncRow.implicitHeight
+
+                visible: !syncLabel.isEmpty
+
+                readonly property var statusInfo: {
+                    const status = score.cloudSyncStatus
+                    if (status === undefined || status === null) {
+                        return { "iconCode": IconCode.NONE, "text": "" }
+                    }
+
+                    switch (status) {
+                    case CloudScoresModel.CloudSyncStatus.Outdated:
+                        return { "iconCode": IconCode.SMALL_ARROW_UP, "text": qsTrc("project", "Outdated") }
+                    case CloudScoresModel.CloudSyncStatus.NotDownloaded:
+                        return { "iconCode": IconCode.ARROW_DOWN, "text": qsTrc("project", "Not downloaded") }
+                    }
+                    return { "iconCode": IconCode.TICK, "text": qsTrc("project", "Up to date") }
+                }
+
+                NavigationFocusBorder {
+                    navigationCtrl: NavigationControl {
+                        name: "SyncLabel"
+                        panel: navigationPanel
+                        row: navigationRow
+                        column: navigationColumnStart
+                        enabled: syncContainer.visible && syncContainer.enabled && !syncLabel.isEmpty
+                        accessible.name: syncColumn.header + ": " + syncContainer.statusInfo.text
+                        accessible.role: MUAccessible.StaticText
+
+                        onActiveChanged: {
+                            if (active) {
+                                listItem.scrollIntoView()
+                            }
+                        }
+                    }
+
+                    anchors.margins: -radius
+                    radius: 2 + border.width
+                }
+
+                RowLayout {
+                    id: syncRow
+                    spacing: 8
+
+                    StyledIconLabel {
+                        iconCode: syncContainer.statusInfo.iconCode
+                    }
+
+                    StyledTextLabel {
+                        id: syncLabel
+                        Layout.fillWidth: true
+
+                        text: syncContainer.statusInfo.text
+
+                        font: ui.theme.largeBodyFont
+                        horizontalAlignment: Text.AlignLeft
+                    }
+                }
+            }
+        },
+
+        ScoresListView.ColumnItem {
             id: modifiedColumn
 
             //: Stands for "Last time that this score was modified".

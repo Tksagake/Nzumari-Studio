@@ -32,6 +32,7 @@
 #include "async/asyncable.h"
 
 #include "modularity/ioc.h"
+#include "imscmetareader.h"
 #include "project/iprojectconfiguration.h"
 #include "project/iconvertfiletoscorescenario.h"
 #include "project/ideletecloudscorescenario.h"
@@ -55,6 +56,7 @@ class CloudScoresModel : public AbstractScoresModel, public muse::async::Asyncab
 
 public:
     muse::GlobalInject<IProjectConfiguration> configuration;
+    muse::GlobalInject<IMscMetaReader> mscMetaReader;
     muse::ContextInject<muse::cloud::IMuseScoreComService> museScoreComService = { this };
     muse::ContextInject<IConvertFileToScoreScenario> convertFileToScoreScenario = { this };
     muse::ContextInject<IDeleteCloudScoreScenario> deleteCloudScoreScenario = { this };
@@ -69,6 +71,14 @@ public:
         Error
     };
     Q_ENUM(State)
+
+    // Divergence between the local copy of a cloud score and the cloud's head revision
+    enum class CloudSyncStatus {
+        Synced = 0,
+        Outdated = 1,     // the cloud's main branch has a newer revision than the local copy
+        NotDownloaded = 2 // no local copy of this score exists on this device
+    };
+    Q_ENUM(CloudSyncStatus)
 
     void load() override;
     Q_INVOKABLE void reload();
@@ -112,6 +122,8 @@ private:
 
     std::vector<QVariantMap> buildWatchedItems(const std::unordered_set<int>& downloadedScoreIds = {}) const;
     void updateWatchedItems(const std::unordered_set<int>& downloadedScoreIds = {}, bool allowRefresh = true);
+
+    CloudSyncStatus computeSyncStatus(int scoreId, int headRevisionId) const;
 
     State m_state = State::Fine;
     RequestState m_requestState = RequestState::Idle;

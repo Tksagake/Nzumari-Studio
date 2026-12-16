@@ -234,6 +234,14 @@ static RetVal<ScoresList> parseScoreList(const QByteArray& data, int batchNumber
         item.thumbnailUrl = itemObj.value("thumbnails").toObject().value("small").toString();
         item.visibility = static_cast<Visibility>(itemObj.value("privacy").toInt());
         item.viewCount = itemObj.value("view_count").toInt();
+
+        //! Main-branch head revision (v2). Older/v1 responses don't include it:
+        //! fall back to the score's current revision so divergence checks still work.
+        item.headRevisionId = itemObj.value("head_revision").toInt(-1);
+        if (item.headRevisionId < 0) {
+            item.headRevisionId = itemObj.value("current_revision").toObject().value("id").toInt();
+        }
+
         item.conversion = parseScoreConversionInfo(itemObj);
 
         result.items.push_back(item);
