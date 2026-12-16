@@ -45,6 +45,10 @@ class CloudScoresModel : public AbstractScoresModel, public muse::async::Asyncab
     Q_PROPERTY(State state READ state NOTIFY stateChanged)
     Q_PROPERTY(bool hasMore READ hasMore NOTIFY hasMoreChanged)
 
+    // When true, lists scores shared with this account (collaborator view)
+    // instead of the account's own scores.
+    Q_PROPERTY(bool sharedWithMe READ sharedWithMe WRITE setSharedWithMe NOTIFY sharedWithMeChanged)
+
     Q_PROPERTY(int desiredRowCount READ desiredRowCount WRITE setDesiredRowCount NOTIFY desiredRowCountChanged)
 
     QML_ELEMENT
@@ -76,6 +80,9 @@ public:
     State state() const;
     bool hasMore() const;
 
+    bool sharedWithMe() const;
+    void setSharedWithMe(bool shared);
+
     // Used by the view to request more items
     int desiredRowCount() const;
     void setDesiredRowCount(int count);
@@ -83,6 +90,8 @@ public:
 signals:
     void stateChanged();
     void hasMoreChanged();
+
+    void sharedWithMeChanged();
 
     void desiredRowCountChanged();
 
@@ -107,6 +116,8 @@ private:
     State m_state = State::Fine;
     RequestState m_requestState = RequestState::Idle;
     std::optional<int> m_queuedRefreshPage;
+
+    bool m_sharedWithMe = false;
 
     size_t m_totalItems = muse::nidx;
     size_t m_watchedItemCount = 0;

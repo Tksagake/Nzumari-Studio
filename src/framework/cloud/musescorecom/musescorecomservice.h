@@ -57,6 +57,7 @@ public:
     RetVal<ScoreInfo> downloadScoreInfo(int scoreId) override;
 
     async::Promise<ScoresList> downloadScoresList(int scoresPerBatch, int batchNumber) override;
+    async::Promise<ScoresList> downloadSharedScoresList(int scoresPerBatch, int batchNumber) override;
 
     ProgressPtr downloadScore(int scoreId, DevicePtr scoreData, const QString& hash = QString(),
                               const QString& secret = QString()) override;
@@ -86,7 +87,9 @@ private:
 
     void doDownloadScoreInfo(int scoreId, std::function<void(const RetVal<ScoreInfo>& res)> finished);
 
-    async::Promise<Ret> doDownloadScoresList(int scoresPerBatch, int batchNumber, std::shared_ptr<ScoresList> list);
+    async::Promise<Ret> doDownloadScoresList(const QUrl& listUrl, int scoresPerBatch, int batchNumber, std::shared_ptr<ScoresList> list);
+
+    async::Promise<ScoresList> downloadScoresListFrom(const QUrl& listUrl, int scoresPerBatch, int batchNumber);
 
     async::Promise<Ret> doDownloadScore(int scoreId, DevicePtr scoreData, const QString& hash, const QString& secret, ProgressPtr progress);
 

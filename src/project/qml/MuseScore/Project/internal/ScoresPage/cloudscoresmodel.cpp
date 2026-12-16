@@ -95,7 +95,8 @@ void CloudScoresModel::reload()
 
     beginResetModel();
 
-    m_items = buildWatchedItems();
+    // Shared scores are not locally watched files; only own scores have watched items.
+    m_items = m_sharedWithMe ? std::vector<QVariantMap>() : buildWatchedItems();
     m_watchedItemCount = m_items.size();
     m_totalItems = muse::nidx;
     m_desiredRowCount = 0;
@@ -184,6 +185,22 @@ void CloudScoresModel::setDesiredRowCount(int count)
     emit desiredRowCountChanged();
 }
 
+void CloudScoresModel::setSharedWithMe(bool shared)
+{
+    if (m_sharedWithMe == shared) {
+        return;
+    }
+
+    m_sharedWithMe = shared;
+    emit sharedWithMeChanged();
+    reload();
+}
+
+bool CloudScoresModel::sharedWithMe() const
+{
+    return m_sharedWithMe;
+}
+
 void CloudScoresModel::loadItemsIfNecessary(std::optional<int> refreshPage)
 {
     if (m_requestState != RequestState::Idle) {
@@ -212,7 +229,11 @@ void CloudScoresModel::loadItemsIfNecessary(std::optional<int> refreshPage)
 
     m_requestState = RequestState::Pending;
 
-    museScoreComService()->downloadScoresList(BATCH_SIZE, page)
+    auto listPromise = m_sharedWithMe
+        ? museScoreComService()->downloadSharedScoresList(BATCH_SIZE, page)
+        : museScoreComService()->downloadScoresList(BATCH_SIZE, page);
+
+    listPromise
     .onResolve(this, [this, isRefresh](const cloud::ScoresList& scoresList) {
         const RequestState prevState = m_requestState;
         m_requestState = RequestState::Idle;
@@ -228,7 +249,9 @@ void CloudScoresModel::loadItemsIfNecessary(std::optional<int> refreshPage)
             downloadedScoreIds.insert(item.id);
         }
 
-        updateWatchedItems(downloadedScoreIds, /*allowRefresh*/ false);
+        if (!m_sharedWithMe) {
+            updateWatchedItems(downloadedScoreIds, /*allowRefresh*/ false);
+        }
         int insertAt = isRefresh ? static_cast<int>(m_watchedItemCount) : static_cast<int>(m_items.size());
 
         for (const cloud::ScoresList::Item& item : scoresList.items) {
@@ -250,6 +273,7 @@ void CloudScoresModel::loadItemsIfNecessary(std::optional<int> refreshPage)
             obj[IS_NO_RESULTS_FOUND_KEY] = false;
             obj[CLOUD_VISIBILITY_KEY] = static_cast<int>(item.visibility);
             obj[CLOUD_VIEW_COUNT_KEY] = item.viewCount;
+            obj[CLOUD_SHARED_KEY] = m_sharedWithMe;
 
             beginInsertRows(QModelIndex(), insertAt, insertAt);
             m_items.insert(m_items.begin() + insertAt, obj);

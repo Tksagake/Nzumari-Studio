@@ -32,8 +32,13 @@ import "internal"
 ScoresView {
     id: root
 
+    // When true, shows scores shared with this account instead of own scores.
+    property bool sharedWithMe: false
+
     CloudScoresModel {
         id: cloudScoresModel
+
+        sharedWithMe: root.sharedWithMe
     }
 
     Component.onCompleted: {
@@ -152,8 +157,12 @@ ScoresView {
                 anchors.right: parent.right
                 anchors.rightMargin: root.sideMargin
 
-                title: qsTrc("project", "You don’t have any online scores yet")
-                body: qsTrc("project", "Scores will appear here when you save a file to the cloud, or publish a score.")
+                title: root.sharedWithMe
+                    ? qsTrc("project", "No scores shared with you yet")
+                    : qsTrc("project", "You don’t have any online scores yet")
+                body: root.sharedWithMe
+                    ? qsTrc("project", "Scores will appear here when another musician shares one with you on Nzumari Cloud.")
+                    : qsTrc("project", "Scores will appear here when you save a file to the cloud, or publish a score.")
             }
         }
     }

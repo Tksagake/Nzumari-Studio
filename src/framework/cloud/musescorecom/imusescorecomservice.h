@@ -65,6 +65,9 @@ public:
     /// big list of all issues, but you have many pages, with 25 issues per page.
     virtual async::Promise<ScoresList> downloadScoresList(int scoresPerBatch, int batchNumber) = 0;
 
+    // Scores shared with the current account (collaborator view).
+    virtual async::Promise<ScoresList> downloadSharedScoresList(int scoresPerBatch, int batchNumber) = 0;
+
     virtual ProgressPtr downloadScore(int scoreId, DevicePtr scoreData, const QString& hash = QString(),
                                       const QString& secret = QString()) = 0;
 

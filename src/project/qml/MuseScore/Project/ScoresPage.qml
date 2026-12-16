@@ -186,6 +186,14 @@ FocusScope {
                 navigation.panel: navTabPanel
                 navigation.column: 2
             }
+
+            StyledTabButton {
+                text: qsTrc("project", "Shared with me")
+
+                navigation.name: "SharedWithMe"
+                navigation.panel: navTabPanel
+                navigation.column: 3
+            }
         }
 
         NavigationPanel {
@@ -201,7 +209,7 @@ FocusScope {
         FlatButton {
             id: refreshButton
 
-            visible: tabBar.currentIndex === 1
+            visible: tabBar.currentIndex === 1 || tabBar.currentIndex === 2
 
             navigation.panel: viewButtonsNavPanel
             navigation.order: 1
@@ -259,7 +267,7 @@ FocusScope {
                 return null
             }
 
-            return [newAndRecentComp, onlineScoresComp][tabBar.currentIndex]
+            return [newAndRecentComp, onlineScoresComp, sharedScoresComp][tabBar.currentIndex]
         }
     }
 
@@ -306,7 +314,6 @@ FocusScope {
         CloudScoresView {
             id: cloudScoresView
             anchors.fill: parent
-
             viewType: scoresPageModel.viewType
             searchText: searchField.searchText
 
@@ -341,6 +348,41 @@ FocusScope {
 
                 function onClicked() {
                     cloudScoresView.refresh()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: sharedScoresComp
+
+        CloudScoresView {
+            id: sharedScoresView
+            anchors.fill: parent
+
+            sharedWithMe: true
+            viewType: scoresPageModel.viewType
+            searchText: searchField.searchText
+
+            backgroundColor: background.color
+            sideMargin: prv.sideMargin
+
+            navigationSection: navSec
+            navigationOrder: 4
+
+            onOpenScoreRequested: function(scorePath, displayName) {
+                Qt.callLater(scoresPageModel.openScore, scorePath, displayName)
+            }
+
+            onViewOnlineRequested: function(scoreId) {
+                Qt.callLater(scoresPageModel.viewOnline, scoreId)
+            }
+
+            Connections {
+                target: refreshButton
+
+                function onClicked() {
+                    sharedScoresView.refresh()
                 }
             }
         }

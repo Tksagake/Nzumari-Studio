@@ -55,6 +55,7 @@ static const QUrl MUSESCORECOM_USER_INFO_API_URL(MUSESCORECOM_API_ROOT_URL + "/m
 
 static const QUrl MUSESCORECOM_SCORE_INFO_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/info");
 static const QUrl MUSESCORECOM_SCORES_LIST_API_URL(MUSESCORECOM_API_ROOT_URL_V2 + "/collection/scores");
+static const QUrl MUSESCORECOM_SHARED_SCORES_LIST_API_URL(MUSESCORECOM_API_ROOT_URL_V2 + "/collection/shared");
 static const QUrl MUSESCORECOM_SCORE_DOWNLOAD_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/download");
 static const QUrl MUSESCORECOM_SCORE_DOWNLOAD_SHARED_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/download-shared");
 static const QUrl MUSESCORECOM_UPLOAD_SCORE_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/upload");
@@ -791,11 +792,21 @@ void MuseScoreComService::doDownloadScoreInfo(int scoreId, std::function<void(co
 
 Promise<ScoresList> MuseScoreComService::downloadScoresList(int scoresPerBatch, int batchNumber)
 {
-    return Promise<ScoresList>([this, scoresPerBatch, batchNumber](auto resolve, auto reject) {
+    return downloadScoresListFrom(MUSESCORECOM_SCORES_LIST_API_URL, scoresPerBatch, batchNumber);
+}
+
+Promise<ScoresList> MuseScoreComService::downloadSharedScoresList(int scoresPerBatch, int batchNumber)
+{
+    return downloadScoresListFrom(MUSESCORECOM_SHARED_SCORES_LIST_API_URL, scoresPerBatch, batchNumber);
+}
+
+Promise<ScoresList> MuseScoreComService::downloadScoresListFrom(const QUrl& listUrl, int scoresPerBatch, int batchNumber)
+{
+    return Promise<ScoresList>([this, listUrl, scoresPerBatch, batchNumber](auto resolve, auto reject) {
         auto list = std::make_shared<ScoresList>();
 
-        executeAsyncRequest([this, scoresPerBatch, batchNumber, list]() {
-            return doDownloadScoresList(scoresPerBatch, batchNumber, list);
+        executeAsyncRequest([this, listUrl, scoresPerBatch, batchNumber, list]() {
+            return doDownloadScoresList(listUrl, scoresPerBatch, batchNumber, list);
         }).onResolve(this, [list, resolve, reject](const Ret& ret) {
             if (ret) {
                 (void)resolve(*list);
@@ -808,20 +819,20 @@ Promise<ScoresList> MuseScoreComService::downloadScoresList(int scoresPerBatch, 
     });
 }
 
-Promise<Ret> MuseScoreComService::doDownloadScoresList(int scoresPerBatch, int batchNumber, std::shared_ptr<ScoresList> list)
+Promise<Ret> MuseScoreComService::doDownloadScoresList(const QUrl& scoresListUrl, int scoresPerBatch, int batchNumber, std::shared_ptr<ScoresList> list)
 {
-    return Promise<Ret>([this, scoresPerBatch, batchNumber, list](auto resolve, auto) {
+    return Promise<Ret>([this, scoresListUrl, scoresPerBatch, batchNumber, list](auto resolve, auto) {
         QVariantMap params;
         params["per-page"] = scoresPerBatch;
         params["page"] = batchNumber;
 
-        RetVal<QUrl> scoresListUrl = prepareUrlForRequest(MUSESCORECOM_SCORES_LIST_API_URL, params);
-        if (!scoresListUrl.ret) {
-            return resolve(scoresListUrl.ret);
+        RetVal<QUrl> preparedUrl = prepareUrlForRequest(scoresListUrl, params);
+        if (!preparedUrl.ret) {
+            return resolve(preparedUrl.ret);
         }
 
         auto receivedData = std::make_shared<QBuffer>();
-        RetVal<Progress> progress = m_networkManager->get(scoresListUrl.val, receivedData, headers());
+        RetVal<Progress> progress = m_networkManager->get(preparedUrl.val, receivedData, headers());
         if (!progress.ret) {
             return resolve(progress.ret);
         }

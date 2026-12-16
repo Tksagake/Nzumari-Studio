@@ -42,6 +42,7 @@ public:
     MOCK_METHOD(RetVal<ScoreInfo>, downloadScoreInfo, (int), (override));
 
     MOCK_METHOD(async::Promise<ScoresList>, downloadScoresList, (int, int), (override));
+    MOCK_METHOD(async::Promise<ScoresList>, downloadSharedScoresList, (int, int), (override));
 
     MOCK_METHOD(ProgressPtr, downloadScore, (int, DevicePtr, const QString&, const QString&), (override));
 
