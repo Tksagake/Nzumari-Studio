@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <qqmlintegration.h>
+
 #include <QVariantList>
 
 #include "modularity/ioc.h"
