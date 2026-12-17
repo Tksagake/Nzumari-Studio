@@ -64,6 +64,14 @@ public:
 
     async::Promise<Ret> deleteScore(int scoreId) override;
 
+    async::Promise<ScoreHistoryList> downloadScoreHistory(int scoreId) override;
+
+    async::Promise<ScoreBranchList> downloadScoreBranches(int scoreId) override;
+
+    async::Promise<Ret> restoreScoreRevision(int scoreId, int revisionId) override;
+
+    async::Promise<Ret> mergeBranch(int scoreId, const QString& branch) override;
+
     // IMuseScoreComConvertService
     async::Promise<RetVal<ConvertConfig> > fetchConfig() override;
 
@@ -94,6 +102,14 @@ private:
     async::Promise<Ret> doDownloadScore(int scoreId, DevicePtr scoreData, const QString& hash, const QString& secret, ProgressPtr progress);
 
     async::Promise<Ret> doDeleteScore(int scoreId);
+
+    async::Promise<Ret> doDownloadScoreHistory(int scoreId, std::shared_ptr<ScoreHistoryList> history);
+
+    async::Promise<Ret> doDownloadScoreBranches(int scoreId, std::shared_ptr<ScoreBranchList> branches);
+
+    async::Promise<Ret> doRestoreScoreRevision(int scoreId, int revisionId);
+
+    async::Promise<Ret> doMergeBranch(int scoreId, const QString& branch);
 
     async::Promise<RetVal<bool> > checkScoreAlreadyUploaded(const ID& scoreId);
 

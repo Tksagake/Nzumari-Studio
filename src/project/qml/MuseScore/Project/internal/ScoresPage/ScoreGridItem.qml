@@ -55,6 +55,7 @@ FocusScope {
     signal viewOnlineRequested(int scoreId)
     signal removeFromRecentFilesRequested(string scorePath)
     signal deleteScoreRequested(int scoreId, string scoreName)
+    signal historyRequested(int scoreId, string scoreName)
     signal retryRequested()
     signal cancelUploadRequested(int uploadId)
     signal cancelConversionRequested(int convertType, int convertId)
@@ -282,6 +283,7 @@ FocusScope {
                 onRevealInFileBrowserRequested: root.revealInFileBrowserRequested(root.path)
                 onRemoveFromRecentFilesRequested: root.removeFromRecentFilesRequested(root.path)
                 onDeleteScoreRequested: root.deleteScoreRequested(root.cloudScoreId, root.name)
+                onHistoryRequested: root.historyRequested(root.cloudScoreId, root.name)
             }
         }
 

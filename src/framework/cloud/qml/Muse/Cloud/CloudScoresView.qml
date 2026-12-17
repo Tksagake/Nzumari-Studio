@@ -103,6 +103,10 @@ ScoresView {
             onDeleteScoreRequested: function(scoreId, scoreName) {
                 root.deleteScoreRequested(scoreId, scoreName)
             }
+
+            onHistoryRequested: function(scoreId, scoreName) {
+                root.historyRequested(scoreId, scoreName)
+            }
         }
     }
 

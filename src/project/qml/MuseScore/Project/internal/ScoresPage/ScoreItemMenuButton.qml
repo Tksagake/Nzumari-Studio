@@ -43,6 +43,7 @@ FlatButton {
     signal revealInFileBrowserRequested()
     signal removeFromRecentFilesRequested()
     signal deleteScoreRequested()
+    signal historyRequested()
 
     function show(position, item) {
         let target = item ? item : root
@@ -85,6 +86,10 @@ FlatButton {
             result.push({ id: "view-online", title: qsTrc("project", "View online"), icon: IconCode.OPEN_LINK })
         }
 
+        if (root.isCloud) {
+            result.push({ id: "score-history", title: qsTrc("project", "Version history"), icon: IconCode.CLOCK })
+        }
+
         result.push({ id: "reveal-in-file-browser", title: root.revealInFileBrowserTitle })
 
         if (root.showRemoveFromRecentFiles) {
@@ -125,6 +130,9 @@ FlatButton {
                 break
             case "view-online":
                 root.viewOnlineRequested()
+                break
+            case "score-history":
+                root.historyRequested()
                 break
             case "reveal-in-file-browser":
                 root.revealInFileBrowserRequested()

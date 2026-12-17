@@ -43,4 +43,5 @@ Loader {
     signal revealInFileBrowserRequested(var scorePath)
     signal viewOnlineRequested(var scoreId)
     signal deleteScoreRequested(var scoreId, var scoreName)
+    signal historyRequested(var scoreId, var scoreName)
 }

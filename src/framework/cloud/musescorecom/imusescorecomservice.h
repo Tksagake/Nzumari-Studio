@@ -72,5 +72,18 @@ public:
                                       const QString& secret = QString()) = 0;
 
     virtual async::Promise<Ret> deleteScore(int scoreId) = 0;
+
+    /// Saved versions (commits) of a cloud score, newest first.
+    virtual async::Promise<ScoreHistoryList> downloadScoreHistory(int scoreId) = 0;
+
+    /// Branches of a cloud score's history with their merge status.
+    virtual async::Promise<ScoreBranchList> downloadScoreBranches(int scoreId) = 0;
+
+    /// Creates a new commit whose content equals the given old revision.
+    /// Never deletes or rewrites existing commits.
+    virtual async::Promise<Ret> restoreScoreRevision(int scoreId, int revisionId) = 0;
+
+    /// Marks a conflict branch as merged (label only; commits are untouched).
+    virtual async::Promise<Ret> mergeBranch(int scoreId, const QString& branch) = 0;
 };
 }

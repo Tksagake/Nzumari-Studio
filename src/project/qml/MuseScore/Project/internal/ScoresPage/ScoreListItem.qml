@@ -44,6 +44,7 @@ ListItemBlank {
     signal viewOnlineRequested(int scoreId)
     signal removeFromRecentFilesRequested(string scorePath)
     signal deleteScoreRequested(int scoreId, string scoreName)
+    signal historyRequested(int scoreId, string scoreName)
     signal retryRequested()
     signal cancelUploadRequested(int uploadId)
     signal cancelConversionRequested(int convertType, int convertId)
@@ -300,6 +301,7 @@ ListItemBlank {
         onRevealInFileBrowserRequested: root.revealInFileBrowserRequested(root.score.path ?? "")
         onRemoveFromRecentFilesRequested: root.removeFromRecentFilesRequested(root.score.path ?? "")
         onDeleteScoreRequested: root.deleteScoreRequested(root.score.scoreId ?? 0, root.score.name ?? "")
+        onHistoryRequested: root.historyRequested(root.score.scoreId ?? 0, root.score.name ?? "")
 
         Connections {
             target: root.ListView.view

@@ -56,6 +56,8 @@ qt_add_qml_module(project_qml
         internal/ScoresPage/pixmapscorethumbnailview.h
         internal/ScoresPage/recentscoresmodel.cpp
         internal/ScoresPage/recentscoresmodel.h
+        internal/ScoresPage/scorehistorymodel.cpp
+        internal/ScoresPage/scorehistorymodel.h
         internal/ScoresPage/scorespagemodel.cpp
         internal/ScoresPage/scorespagemodel.h
         internal/ScoresPage/scorethumbnailloader.cpp
@@ -70,6 +72,7 @@ qt_add_qml_module(project_qml
         ConvertFileToScoreDialog.qml
         DeleteCloudScoreDialog.qml
         ReviewScoreQualityPanel.qml
+        ScoreHistoryDialog.qml
         internal/ConvertFileToScore/SelectFilePage.qml
         internal/ConvertFileToScore/LinkPastePanel.qml
         internal/ConvertFileToScore/ConvertFromLinkPanel.qml

@@ -271,6 +271,10 @@ FocusScope {
         }
     }
 
+    ScoreHistoryDialog {
+        id: scoreHistoryDialog
+    }
+
     Component {
         id: newAndRecentComp
 
@@ -343,6 +347,10 @@ FocusScope {
                 Qt.callLater(scoresPageModel.deleteScore, scoreId, scoreName)
             }
 
+            onHistoryRequested: function(scoreId, scoreName) {
+                Qt.callLater(scoreHistoryDialog.openWith, scoreId, scoreName, true)
+            }
+
             Connections {
                 target: refreshButton
 
@@ -376,6 +384,11 @@ FocusScope {
 
             onViewOnlineRequested: function(scoreId) {
                 Qt.callLater(scoresPageModel.viewOnline, scoreId)
+            }
+
+            onHistoryRequested: function(scoreId, scoreName) {
+                // Restore is owner-only on the server, so it is hidden for shared scores
+                Qt.callLater(scoreHistoryDialog.openWith, scoreId, scoreName, false)
             }
 
             Connections {

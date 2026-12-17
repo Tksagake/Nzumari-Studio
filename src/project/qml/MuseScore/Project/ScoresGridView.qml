@@ -50,6 +50,7 @@ Item {
     signal viewOnlineRequested(var scoreId)
     signal removeFromRecentFilesRequested(var scorePath)
     signal deleteScoreRequested(var scoreId, var scoreName)
+    signal historyRequested(var scoreId, var scoreName)
     signal retryRequested()
     signal cancelConversionRequested(int convertType, int convertId)
     signal cancelUploadRequested(int uploadId)
@@ -211,6 +212,10 @@ Item {
 
                 onDeleteScoreRequested: function(scoreId, scoreName) {
                     root.deleteScoreRequested(scoreId, scoreName)
+                }
+
+                onHistoryRequested: function(scoreId, scoreName) {
+                    root.historyRequested(scoreId, scoreName)
                 }
 
                 onRetryRequested: root.retryRequested()

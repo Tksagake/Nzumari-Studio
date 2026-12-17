@@ -166,6 +166,30 @@ struct ScoresList {
     } meta;
 };
 
+/// A single saved version (commit) of a cloud score. Every save to the cloud
+/// creates a new commit; older ones remain restorable.
+struct ScoreHistoryEntry {
+    QString id;
+    QString branch;
+    QString authorName;
+    QString message;
+    QDateTime createdAt;
+    int revisionId = 0;
+    QString sizeLabel;
+    QString deviceLabel;
+    bool isHead = false;
+};
+
+using ScoreHistoryList = std::vector<ScoreHistoryEntry>;
+
+/// A branch of a cloud score's history (main plus any conflict branches).
+struct ScoreBranchEntry {
+    QString branch;
+    QString status; //! "active" or "merged"
+};
+
+using ScoreBranchList = std::vector<ScoreBranchEntry>;
+
 constexpr muse::ID INVALID_ID = 0;
 
 inline muse::ID idFromCloudUrl(const QUrl& sourceUrl)

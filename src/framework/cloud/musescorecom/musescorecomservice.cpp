@@ -62,6 +62,10 @@ static const QUrl MUSESCORECOM_UPLOAD_SCORE_API_URL(MUSESCORECOM_API_ROOT_URL + 
 static const QUrl MUSESCORECOM_UPLOAD_AUDIO_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/audio");
 static const QUrl MUSESCORECOM_SCORE_DELETE_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/score");
 
+static const QString MUSESCORECOM_SCORE_HISTORY_API_PATH("/scores/%1/history");
+static const QString MUSESCORECOM_SCORE_RESTORE_API_PATH("/scores/%1/restore");
+static const QString MUSESCORECOM_BRANCH_MERGE_API_PATH("/scores/%1/branches/%2/merge");
+
 static const QUrl MUSESCORECOM_CONVERT_CONFIG_URL(MUSESCORECOM_CLOUD_URL + "/static/editor/upload-config.json");
 static const QUrl MUSESCORECOM_CONVERT_UPLOAD_API_URL(MUSESCORECOM_API_ROOT_URL + "/score/convert/convert");
 //! NOTE: same path as the upload endpoint, DELETE instead of POST
@@ -938,6 +942,231 @@ Promise<Ret> MuseScoreComService::doDeleteScore(int scoreId)
 
         auto receivedData = std::make_shared<QBuffer>();
         RetVal<Progress> progress = m_networkManager->del(url.val, receivedData, headers());
+        if (!progress.ret) {
+            return resolve(progress.ret);
+        }
+
+        progress.val.finished().onReceive(this, [this, receivedData, resolve](const ProgressResult& res) {
+            if (!res.ret) {
+                printServerReply(*receivedData);
+                (void)resolve(uploadingDownloadingRetFromRawRet(res.ret));
+                return;
+            }
+
+            (void)resolve(make_ok());
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+static RetVal<ScoreHistoryList> parseScoreHistory(const QByteArray& data)
+{
+    QJsonParseError err;
+    QJsonDocument doc = QJsonDocument::fromJson(data, &err);
+    if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        return RetVal<ScoreHistoryList>::make_ret((int)Ret::Code::InternalError, err.errorString().toStdString());
+    }
+
+    ScoreHistoryList history;
+    const QJsonArray commits = doc.object().value("commits").toArray();
+    for (const QJsonValue& value : commits) {
+        QJsonObject commit = value.toObject();
+        ScoreHistoryEntry entry;
+        entry.id = commit.value("id").toString();
+        entry.branch = commit.value("branch").toString();
+        entry.authorName = commit.value("author_name").toString();
+        entry.message = commit.value("message").toString();
+        entry.createdAt = QDateTime::fromString(commit.value("created_at").toString(), Qt::ISODate);
+        entry.revisionId = commit.value("revision_id").toInt();
+        entry.sizeLabel = commit.value("size_label").toString();
+        entry.deviceLabel = commit.value("device_label").toString();
+        entry.isHead = commit.value("is_head").toBool();
+        history.push_back(entry);
+    }
+
+    return RetVal<ScoreHistoryList>::make_ok(std::move(history));
+}
+
+Promise<ScoreHistoryList> MuseScoreComService::downloadScoreHistory(int scoreId)
+{
+    return Promise<ScoreHistoryList>([this, scoreId](auto resolve, auto reject) {
+        auto history = std::make_shared<ScoreHistoryList>();
+
+        executeAsyncRequest([this, scoreId, history]() {
+            return doDownloadScoreHistory(scoreId, history);
+        }).onResolve(this, [history, resolve, reject](const Ret& ret) {
+            if (ret) {
+                (void)resolve(*history);
+            } else {
+                (void)reject(ret.code(), ret.toString());
+            }
+        });
+
+        return Promise<ScoreHistoryList>::dummy_result();
+    });
+}
+
+Promise<Ret> MuseScoreComService::doDownloadScoreHistory(int scoreId, std::shared_ptr<ScoreHistoryList> history)
+{
+    return Promise<Ret>([this, scoreId, history](auto resolve, auto) {
+        QUrl url(MUSESCORECOM_API_ROOT_URL + MUSESCORECOM_SCORE_HISTORY_API_PATH.arg(scoreId));
+
+        auto receivedData = std::make_shared<QBuffer>();
+        RetVal<Progress> progress = m_networkManager->get(url, receivedData, headers());
+        if (!progress.ret) {
+            return resolve(progress.ret);
+        }
+
+        progress.val.finished().onReceive(this, [this, receivedData, history, resolve](const ProgressResult& res) {
+            if (!res.ret) {
+                printServerReply(*receivedData);
+                (void)resolve(res.ret);
+                return;
+            }
+
+            RetVal<ScoreHistoryList> parsed = parseScoreHistory(receivedData->data());
+            if (!parsed.ret) {
+                (void)resolve(parsed.ret);
+                return;
+            }
+
+            *history = std::move(parsed.val);
+            (void)resolve(parsed.ret);
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+Promise<ScoreBranchList> MuseScoreComService::downloadScoreBranches(int scoreId)
+{
+    return Promise<ScoreBranchList>([this, scoreId](auto resolve, auto reject) {
+        auto branches = std::make_shared<ScoreBranchList>();
+
+        executeAsyncRequest([this, scoreId, branches]() {
+            return doDownloadScoreBranches(scoreId, branches);
+        }).onResolve(this, [branches, resolve, reject](const Ret& ret) {
+            if (ret) {
+                (void)resolve(*branches);
+            } else {
+                (void)reject(ret.code(), ret.toString());
+            }
+        });
+
+        return Promise<ScoreBranchList>::dummy_result();
+    });
+}
+
+Promise<Ret> MuseScoreComService::doDownloadScoreBranches(int scoreId, std::shared_ptr<ScoreBranchList> branches)
+{
+    return Promise<Ret>([this, scoreId, branches](auto resolve, auto) {
+        QUrl url(MUSESCORECOM_API_ROOT_URL + MUSESCORECOM_SCORE_HISTORY_API_PATH.arg(scoreId) + "/branches");
+
+        auto receivedData = std::make_shared<QBuffer>();
+        RetVal<Progress> progress = m_networkManager->get(url, receivedData, headers());
+        if (!progress.ret) {
+            return resolve(progress.ret);
+        }
+
+        progress.val.finished().onReceive(this, [this, receivedData, branches, resolve](const ProgressResult& res) {
+            if (!res.ret) {
+                printServerReply(*receivedData);
+                (void)resolve(res.ret);
+                return;
+            }
+
+            QJsonParseError err;
+            QJsonDocument doc = QJsonDocument::fromJson(receivedData->data(), &err);
+            if (err.error != QJsonParseError::NoError || !doc.isArray()) {
+                (void)resolve(Ret((int)Ret::Code::InternalError));
+                return;
+            }
+
+            ScoreBranchList parsed;
+            const QJsonArray array = doc.array();
+            for (const QJsonValue& value : array) {
+                QJsonObject branchObj = value.toObject();
+                ScoreBranchEntry entry;
+                entry.branch = branchObj.value("branch").toString();
+                entry.status = branchObj.value("status").toString();
+                parsed.push_back(entry);
+            }
+
+            *branches = std::move(parsed);
+            (void)resolve(make_ok());
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+Promise<Ret> MuseScoreComService::restoreScoreRevision(int scoreId, int revisionId)
+{
+    return executeAsyncRequest([this, scoreId, revisionId]() {
+        return doRestoreScoreRevision(scoreId, revisionId);
+    });
+}
+
+Promise<Ret> MuseScoreComService::doRestoreScoreRevision(int scoreId, int revisionId)
+{
+    return Promise<Ret>([this, scoreId, revisionId](auto resolve, auto) {
+        QUrl url(MUSESCORECOM_API_ROOT_URL + MUSESCORECOM_SCORE_RESTORE_API_PATH.arg(scoreId));
+
+        QJsonObject body;
+        body["revision_id"] = revisionId;
+        QByteArray bodyData = QJsonDocument(body).toJson(QJsonDocument::Compact);
+
+        auto outgoingData = std::make_shared<QBuffer>();
+        outgoingData->setData(bodyData);
+        outgoingData->open(QIODevice::ReadOnly);
+
+        RequestHeaders requestHeaders = headers();
+        requestHeaders.rawHeaders["Content-Type"] = "application/json";
+
+        auto receivedData = std::make_shared<QBuffer>();
+        RetVal<Progress> progress = m_networkManager->post(url, outgoingData, receivedData, requestHeaders);
+        if (!progress.ret) {
+            return resolve(progress.ret);
+        }
+
+        progress.val.finished().onReceive(this, [this, receivedData, resolve](const ProgressResult& res) {
+            if (!res.ret) {
+                printServerReply(*receivedData);
+                (void)resolve(uploadingDownloadingRetFromRawRet(res.ret));
+                return;
+            }
+
+            (void)resolve(make_ok());
+        });
+
+        return Promise<Ret>::dummy_result();
+    });
+}
+
+Promise<Ret> MuseScoreComService::mergeBranch(int scoreId, const QString& branch)
+{
+    return executeAsyncRequest([this, scoreId, branch]() {
+        return doMergeBranch(scoreId, branch);
+    });
+}
+
+Promise<Ret> MuseScoreComService::doMergeBranch(int scoreId, const QString& branch)
+{
+    return Promise<Ret>([this, scoreId, branch](auto resolve, auto) {
+        QUrl url(MUSESCORECOM_API_ROOT_URL + MUSESCORECOM_BRANCH_MERGE_API_PATH.arg(scoreId).arg(branch));
+
+        QByteArray bodyData = QJsonDocument(QJsonObject()).toJson(QJsonDocument::Compact);
+
+        auto outgoingData = std::make_shared<QBuffer>();
+        outgoingData->setData(bodyData);
+        outgoingData->open(QIODevice::ReadOnly);
+
+        RequestHeaders requestHeaders = headers();
+        requestHeaders.rawHeaders["Content-Type"] = "application/json";
+
+        auto receivedData = std::make_shared<QBuffer>();
+        RetVal<Progress> progress = m_networkManager->post(url, outgoingData, receivedData, requestHeaders);
         if (!progress.ret) {
             return resolve(progress.ret);
         }
