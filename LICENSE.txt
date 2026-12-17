@@ -1,31 +1,26 @@
-Nzumari Studio, the Kenyan music notation software
-Copyright (C) 2026 Vivace Music Consultancy
+Nzumari Studio
 
-This program is free software; you can redistribute it and/or modify it
-under the terms of the GNU General Public License version 3 as published
-by the Free Software Foundation.
+The Kenyan Music Notation and Composition Software
 
-All fonts included in Nzumari Studio are made available under the GNU
-Freefont License, and those fonts are covered by the following special
-exception:
+Copyright (C) 2026 Vivace Music Consultancy.
 
-- If you create a document which uses fonts included in Nzumari Studio,
-and embed this font or unaltered portions of this font into the document,
-then this font does not by itself cause the resulting document to be
-covered by the GNU General Public License. This exception does not
-however invalidate any other reasons why the document might be covered
-by the GNU General Public License. If you modify this font, you may
-extend this exception to your version of the font, but you are not
-obligated to do so. If you do not wish to do so, delete this exception
-statement from your version.
+Nzumari Studio is a music notation and composition software project developed by Vivace Music Consultancy in Kenya. It is built upon the MuseScore Studio codebase and is developed as part of the Nzumari Suite, an initiative to provide composers, arrangers, educators and musicians with accessible, modern tools for music creation and notation.
 
+Nzumari Studio is distributed under the GNU General Public License, Version 3 (GPL-3.0), as published by the Free Software Foundation, with the additional exception concerning the embedding of unmodified MuseScore Studio fonts stated below.
 
-This program is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
-or FITNESS FOR A PARTICULAR PURPOSE.
-See the GNU General Public License for more details.
+This program is free software: you may redistribute it and/or modify it under the terms of the GNU General Public License, Version 3, as published by the Free Software Foundation.
 
------------------------------------------------------------------
+Additional Font Exception
+
+If you create a document which uses fonts included in MuseScore Studio, and embed this font or unaltered portions of this font into the document, then this font does not by itself cause the resulting document to be covered by the GNU General Public License. This exception does not, however, invalidate any other reasons why the document might be covered by the GNU General Public License.
+
+If you modify this font, you may extend this exception to your version of the font, but you are not obligated to do so. If you do not wish to do so, delete this exception statement from your version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+For the complete terms and conditions governing copying, distribution and modification, see the GNU General Public License Version 3 reproduced below.
+
+---
 
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
