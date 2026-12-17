@@ -41,3 +41,6 @@ set(MODULE_TEST_LINK
 )
 
 include(SetupGTest)
+
+# cloudscoresmodel.h includes headers from the project module root
+target_include_directories(project_qml_tests PRIVATE ${PROJECT_SOURCE_DIR}/src/project)

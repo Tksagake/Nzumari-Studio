@@ -47,5 +47,10 @@ public:
     MOCK_METHOD(ProgressPtr, downloadScore, (int, DevicePtr, const QString&, const QString&), (override));
 
     MOCK_METHOD(async::Promise<Ret>, deleteScore, (int), (override));
+
+    MOCK_METHOD(async::Promise<ScoreHistoryList>, downloadScoreHistory, (int), (override));
+    MOCK_METHOD(async::Promise<ScoreBranchList>, downloadScoreBranches, (int), (override));
+    MOCK_METHOD(async::Promise<Ret>, restoreScoreRevision, (int, int), (override));
+    MOCK_METHOD(async::Promise<Ret>, mergeBranch, (int, const QString&), (override));
 };
 }
