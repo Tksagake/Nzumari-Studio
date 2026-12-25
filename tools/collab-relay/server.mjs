@@ -170,7 +170,7 @@ function handleMessage(ws, room, roomName, client, msg) {
             from: client.id,
             name: client.name,
         }, ws);
-        send(ws, { type: "snapshot-saved", baseSeq: room.seq });
+        send(ws, { type: "ack", seq: room.seq, editId: msg.editId });
         log(`[${roomName}] structure #${room.seq} from ${client.name}: ${bytes.length} bytes`);
         break;
     }
