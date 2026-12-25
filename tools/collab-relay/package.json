@@ -1,0 +1,12 @@
+{
+  "name": "nzumari-local-collab-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}
