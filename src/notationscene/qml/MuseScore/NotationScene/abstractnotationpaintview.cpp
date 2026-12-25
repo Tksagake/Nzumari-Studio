@@ -26,6 +26,7 @@
 #include <QMimeData>
 
 #include "async/async.h"
+#include "collab/collabhooks.h" // Real-time collaborator cursors
 
 #include "actions/actiontypes.h"
 #include "engraving/dom/shadownote.h"
@@ -546,7 +547,7 @@ void AbstractNotationPaintView::onNoteInputStateChanged()
 {
     TRACEFUNC;
 
-    setAcceptHoverEvents(isNoteEnterMode());
+    setAcceptHoverEvents(isNoteEnterMode() || mu::collab::wantsHoverEvents());
     updateLoopMarkers();
     updateShadowNoteVisibility();
     scheduleRedraw();
@@ -699,6 +700,7 @@ void AbstractNotationPaintView::paint(QPainter* qp)
 
     m_loopInMarker->paint(painter);
     m_loopOutMarker->paint(painter);
+    mu::collab::paintRemoteCursors(painter, this);
 
     if (notation()->viewMode() == engraving::LayoutMode::LINE) {
         ContinuousPanel::NotationViewContext nvCtx;
@@ -1257,6 +1259,7 @@ void AbstractNotationPaintView::mouseMoveEvent(QMouseEvent* event)
     TRACEFUNC;
     if (isInited()) {
         m_inputController->mouseMoveEvent(event);
+        mu::collab::localPointerMoved(toLogical(event->position()));
     }
 }
 
@@ -1281,6 +1284,7 @@ void AbstractNotationPaintView::hoverMoveEvent(QHoverEvent* event)
 {
     if (isInited()) {
         m_inputController->hoverMoveEvent(event);
+        mu::collab::localPointerMoved(toLogical(event->position()));
     }
 }
 
@@ -1288,6 +1292,7 @@ void AbstractNotationPaintView::hoverLeaveEvent(QHoverEvent* event)
 {
     if (isInited()) {
         m_inputController->hoverLeaveEvent(event);
+        mu::collab::localPointerLeft();
     }
 }
 

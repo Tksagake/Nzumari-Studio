@@ -92,6 +92,9 @@ if (MUE_BUILD_PROJECT_MODULE)
     add_subdirectory(project)
 endif()
 
+# Nzumari real-time score collaboration
+add_subdirectory(collab)
+
 if (MUE_BUILD_APPSHELL_MODULE)
     if (MUE_CONFIGURATION_IS_APPWEB)
         add_subdirectory(web/appshell)

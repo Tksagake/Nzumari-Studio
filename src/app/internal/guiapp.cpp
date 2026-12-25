@@ -129,7 +129,7 @@ void GuiApp::setup()
 
 #ifdef MUE_ENABLE_SPLASHSCREEN
     if (multiwindowsProvider()->windowCount() == 1) { // first
-        m_splashScreen = new SplashScreen(SplashScreen::Default);
+        m_splashScreen = new SplashScreen(SplashScreen::Default, false, QString(), true);
     } else {
         const project::ProjectFile& file = startupScenario()->startupScoreFile();
         if (file.isValid()) {
@@ -391,12 +391,6 @@ muse::modularity::ContextPtr GuiApp::setupNewContext()
 
     startupScenario()->runOnSplashScreen();
 
-    if (m_splashScreen) {
-        m_splashScreen->close();
-        delete m_splashScreen;
-        m_splashScreen = nullptr;
-    }
-
     // The main window must be shown at this point so KDDockWidgets can read its size correctly
     // and scale all sizes properly. https://github.com/musescore/MuseScore/issues/21148
     // but before that, let's make the window transparent,
@@ -405,9 +399,38 @@ muse::modularity::ContextPtr GuiApp::setupNewContext()
     // Transparency will be removed after the page loads.
     m_window = dynamic_cast<QQuickWindow*>(obj);
     m_window->setOpacity(0.01);
-    m_window->setVisible(true);
 
-    startupScenario()->runAfterSplashScreen();
+    const bool waitForOpeningAudio = m_splashScreen && m_splashScreen->usesOpeningAudio();
+    m_window->setVisible(!waitForOpeningAudio);
+
+    if (waitForOpeningAudio) {
+        // The splash starts playback when shown. Keep the main window and the
+        // startup scenario hidden until that playback has finished. Defer the
+        // startup work so score opening does not run inside the media callback.
+        m_splashScreen->setOpeningAudioFinishedCallback([this]() {
+            QMetaObject::invokeMethod(qApp, [this]() {
+                if (m_window) {
+                    m_window->setVisible(true);
+                }
+
+                if (m_splashScreen) {
+                    m_splashScreen->close();
+                    m_splashScreen->deleteLater();
+                    m_splashScreen = nullptr;
+                }
+
+                startupScenario()->runAfterSplashScreen();
+            }, Qt::QueuedConnection);
+        });
+    } else {
+        if (m_splashScreen) {
+            m_splashScreen->close();
+            delete m_splashScreen;
+            m_splashScreen = nullptr;
+        }
+
+        startupScenario()->runAfterSplashScreen();
+    }
 
     return ctx;
 }
