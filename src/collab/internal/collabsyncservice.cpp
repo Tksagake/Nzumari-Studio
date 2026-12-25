@@ -54,7 +54,6 @@
 #include "log.h"
 
 #ifdef Q_OS_MACOS
-#include "../ploqmac.h" // macCollabStarted
 #endif
 
 using namespace mu::collab;
@@ -115,9 +114,6 @@ static QString qaScriptPath(); // below, with startQaScriptOnce
 
 void CollabSyncService::init()
 {
-#ifdef Q_OS_MACOS
-    ploq::macCollabStarted([this](const QString& link) { return openLinkIfIdle(link); }); // COLLAB_INVITE is read below
-#endif
     m_serverUrl = qEnvironmentVariable("COLLAB_SERVER");
 #ifdef Q_OS_WASM
     // The web editor: the site that served this page (same origin: its cookie signs us in).
