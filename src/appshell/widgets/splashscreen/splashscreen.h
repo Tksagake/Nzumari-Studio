@@ -28,6 +28,9 @@
 #include <functional>
 
 class QAudioOutput;
+class QMouseEvent;
+class QPainter;
+class QShowEvent;
 class QMediaPlayer;
 class QTimer;
 class QSvgRenderer;
