@@ -151,6 +151,30 @@ function handleMessage(ws, room, roomName, client, msg) {
         break;
     }
 
+    case "structure": {
+        // A structural edit (instruments, measure count, signatures) travels as a full MSCZ snapshot.
+        // The local relay does not retain it; it only broadcasts it to currently connected peers.
+        const encoded = typeof msg.data === "string" ? msg.data : "";
+        const bytes = Buffer.from(encoded, "base64");
+        if (!encoded || bytes.length === 0 || bytes.length > 24 * 1024 * 1024 || bytes.subarray(0, 2).toString() !== "PK") {
+            send(ws, { type: "snapshot-refused", reason: "invalid score snapshot" });
+            break;
+        }
+        room.seq += 1;
+        broadcast(room, {
+            type: "snapshot",
+            reload: true,
+            baseSeq: room.seq,
+            title: String(msg.title || "Shared score"),
+            data: encoded,
+            from: client.id,
+            name: client.name,
+        }, ws);
+        send(ws, { type: "snapshot-saved", baseSeq: room.seq });
+        log(`[${roomName}] structure #${room.seq} from ${client.name}: ${bytes.length} bytes`);
+        break;
+    }
+
     case "cursor":
     case "selection": {
         // The only client-to-client messages, as on the Cloudflare server.
