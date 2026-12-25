@@ -25,6 +25,11 @@
 
 #include <QWidget>
 
+#include <functional>
+
+class QAudioOutput;
+class QMediaPlayer;
+class QTimer;
 class QSvgRenderer;
 
 namespace mu::appshell {
@@ -36,15 +41,31 @@ public:
         ForNewInstance
     };
 
-    explicit SplashScreen(SplashScreenType type, bool forNewScore = false, const QString& openingFileName = QString());
+    explicit SplashScreen(SplashScreenType type, bool forNewScore = false,
+                          const QString& openingFileName = QString(), bool playOpeningAudio = false);
+
+    bool usesOpeningAudio() const;
+    void setOpeningAudioFinishedCallback(std::function<void()> callback);
+
+protected:
+    void showEvent(QShowEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
 
 private:
     bool event(QEvent* event) override;
     void repaint();
     void draw(QPainter* painter);
     void setSize(const QSize& size);
+    void startOpeningAudio();
+    void finishOpeningAudio();
 
     QWidget* m_view = nullptr;
+    QMediaPlayer* m_audioPlayer = nullptr;
+    QAudioOutput* m_audioOutput = nullptr;
+    QTimer* m_audioLimitTimer = nullptr;
+    std::function<void()> m_audioFinishedCallback;
+    bool m_playOpeningAudio = false;
+    bool m_openingAudioFinished = false;
 };
 }
 
