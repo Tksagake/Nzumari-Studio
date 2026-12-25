@@ -24,3 +24,8 @@ Both sessions must open the same score file. Edits to measures, presence, cursor
 - Room state is in memory and disappears when the relay stops. This relay is for live-sync testing, not durable score storage or activity history.
 - Nzumari Cloud remains the intended authority for user identity, score ownership, sharing permissions, durable revisions and activity history.
 - Collaboration is opt-in. Studio does not connect to any collaboration server unless COLLAB_SERVER is explicitly set. Nzumari does not connect to Ploq's hosted service.
+
+
+## Upstream attribution and licence
+
+The relay protocol validation and presence validation are adapted from specialith/ploq-server. These files retain the upstream project's AGPL-3.0-only licensing; see LICENSE in this directory. The Studio-side collaboration implementation is adapted from specialith/ploq-app (GPL-3.0-only).
