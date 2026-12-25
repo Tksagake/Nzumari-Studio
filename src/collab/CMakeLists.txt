@@ -14,6 +14,8 @@ target_sources(collab PRIVATE
     internal/browsersignin.h
     internal/collabsyncservice.cpp
     internal/collabsyncservice.h
+    internal/collabuiactions.cpp
+    internal/collabuiactions.h
     internal/credentialstore.cpp
     internal/credentialstore.h
     internal/cursorlayer.cpp
