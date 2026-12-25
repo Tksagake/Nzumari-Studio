@@ -29,7 +29,6 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QUrl>
-#include <QUrlQuery>
 #include <QWebSocket>
 #ifdef Q_OS_WASM
 #include <QRandomGenerator>
@@ -869,14 +868,16 @@ void CollabSyncService::connectToServer()
         url += '/';
     }
     url += QUrl::toPercentEncoding(m_room);
-    QUrl socketUrl(url);
-    if (!m_joinToken.isEmpty()) {
-        QUrlQuery query;
-        query.addQueryItem("token", m_joinToken);
-        socketUrl.setQuery(query);
-    }
     LOGI() << "collab: connecting to " << url;
-    m_socket->open(socketUrl);
+    if (!m_joinToken.isEmpty()) {
+        // Keep the short-lived grant out of the URL so reverse-proxy access logs
+        // cannot record it.
+        QNetworkRequest request(QUrl(url));
+        request.setRawHeader("Authorization", "Bearer " + m_joinToken.toUtf8());
+        m_socket->open(request);
+        return;
+    }
+    m_socket->open(QUrl(url));
 }
 
 //! QA only: COLLAB_AUTOBOT=<script.js> runs that autobot script (api.dispatcher,
