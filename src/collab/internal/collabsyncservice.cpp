@@ -133,9 +133,14 @@ void CollabSyncService::init()
 #endif
 
     m_enabled = true;
-    // Phase 7: an http(s) server address means accounts + projects + invite
-    // links; a ws:// address means plain room names (the local test relay).
-    m_accountsMode = m_serverUrl.startsWith("http://") || m_serverUrl.startsWith("https://");
+    // Nzumari's first milestone supports the local WebSocket relay only.
+    // Do not route Nzumari sessions into Ploq's separate account/project service.
+    if (m_serverUrl.startsWith("http://") || m_serverUrl.startsWith("https://")) {
+        LOGE() << "collab: HTTP account servers are not enabled in Nzumari Studio";
+        m_enabled = false;
+        return;
+    }
+    m_accountsMode = false;
     if (m_accountsMode && m_serverUrl.startsWith("http://")) {
         // Plain http would send the sign-in token unencrypted: only allowed
         // for a test server on this computer.
