@@ -129,7 +129,7 @@ void GuiApp::setup()
 
 #ifdef MUE_ENABLE_SPLASHSCREEN
     if (multiwindowsProvider()->windowCount() == 1) { // first
-        m_splashScreen = new SplashScreen(SplashScreen::Default);
+        m_splashScreen = new SplashScreen(SplashScreen::Default, false, QString(), true);
     } else {
         const project::ProjectFile& file = startupScenario()->startupScoreFile();
         if (file.isValid()) {
@@ -392,9 +392,19 @@ muse::modularity::ContextPtr GuiApp::setupNewContext()
     startupScenario()->runOnSplashScreen();
 
     if (m_splashScreen) {
-        m_splashScreen->close();
-        delete m_splashScreen;
-        m_splashScreen = nullptr;
+        if (m_splashScreen->usesOpeningAudio()) {
+            m_splashScreen->setOpeningAudioFinishedCallback([this]() {
+                if (m_splashScreen) {
+                    m_splashScreen->close();
+                    m_splashScreen->deleteLater();
+                    m_splashScreen = nullptr;
+                }
+            });
+        } else {
+            m_splashScreen->close();
+            delete m_splashScreen;
+            m_splashScreen = nullptr;
+        }
     }
 
     // The main window must be shown at this point so KDDockWidgets can read its size correctly
