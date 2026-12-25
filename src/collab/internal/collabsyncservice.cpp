@@ -872,7 +872,7 @@ void CollabSyncService::connectToServer()
     if (!m_joinToken.isEmpty()) {
         // Keep the short-lived grant out of the URL so reverse-proxy access logs
         // cannot record it.
-        QNetworkRequest request(QUrl(url));
+        QNetworkRequest request { QUrl(url) };
         request.setRawHeader("Authorization", "Bearer " + m_joinToken.toUtf8());
         m_socket->open(request);
         return;
