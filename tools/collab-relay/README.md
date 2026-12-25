@@ -15,7 +15,7 @@ This localhost-only development relay tests live collaboration between Nzumari S
     $env:COLLAB_NAME = "Composer B"
     & "C:\path\to\nzumari-studio.exe"
 
-Both sessions must open the same score file. Edits to measures, presence, cursors and selections are relayed in server-assigned sequence order. If two people edit the same measure, the later sequenced edit wins.
+Both sessions must open the same score file. Measure edits, full-score structural changes, presence, cursors and selections are relayed in server-assigned sequence order. The relay does not retain snapshots or edit history after clients disconnect. If two people edit the same measure, the later sequenced edit wins.
 
 ## Scope and safety
 
