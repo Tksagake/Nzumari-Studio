@@ -233,6 +233,7 @@
 
 #ifdef MUE_BUILD_NOTATION_MODULE
 #include "notation/notationmodule.h"
+#include "collab/collabmodule.h"
 #else
 #include "stubs/notation/notationstubmodule.h"
 #endif
@@ -408,6 +409,7 @@ std::shared_ptr<muse::IApplication> AppFactory::newGuiApp(const CmdOptions& opti
     app->addModule(new mu::musesounds::MuseSoundsModule());
     app->addModule(new mu::notation::NotationModule());
     app->addModule(new mu::notation::NotationSceneModule());
+    app->addModule(new mu::collab::CollabModule());
     app->addModule(new mu::palette::PaletteModule());
     app->addModule(new mu::playback::PlaybackModule());
 #ifdef MUE_BUILD_PREFERENCES_MODULE
