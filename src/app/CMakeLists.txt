@@ -33,7 +33,7 @@ if (OS_IS_WIN)
 
     include(GetCompilerInfo)
 
-    find_package(Qt6 REQUIRED COMPONENTS Gui Svg)
+    find_package(Qt6 REQUIRED COMPONENTS Gui Svg Multimedia)
 
     add_executable(nzumari_icon_generator EXCLUDE_FROM_ALL
         ${PROJECT_SOURCE_DIR}/buildscripts/branding/generate_windows_icon.cpp
@@ -145,6 +145,10 @@ set(LINK_LIB
     muse::global
     muse::draw
     )
+
+if (OS_IS_WIN)
+    list(APPEND LINK_LIB Qt6::Multimedia)
+endif()
 
 macro(add_to_link_if_exists lib)
     if (TARGET ${lib})
