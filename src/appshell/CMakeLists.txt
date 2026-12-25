@@ -77,6 +77,11 @@ target_link_libraries(appshell PRIVATE
     Qt::Widgets
 )
 
+if (OS_IS_WIN)
+    find_package(Qt6 REQUIRED COMPONENTS Multimedia)
+    target_link_libraries(appshell PRIVATE Qt6::Multimedia)
+endif()
+
 if (MUSE_MODULE_DOCKWINDOW)
     target_link_libraries(appshell PRIVATE muse::dockwindow)
 endif()
