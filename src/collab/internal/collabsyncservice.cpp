@@ -119,11 +119,7 @@ void CollabSyncService::init()
     // The web editor: the site that served this page (same origin: its cookie signs us in).
     m_serverUrl = QString::fromStdString(emscripten::val::global("location")["origin"].as<std::string>());
 #endif
-#ifndef MUSE_APP_UNSTABLE
-    if (m_serverUrl.isEmpty()) {
-        m_serverUrl = "https://collab.ploq.app"; // installed Ploq: the real server (dev builds stay off unless set)
-    }
-#endif
+// Nzumari never connects to Ploq's hosted service. Collaboration is opt-in via COLLAB_SERVER.
     if (m_serverUrl.isEmpty()) {
         LOGI() << "collab: COLLAB_SERVER not set, collaboration off";
         return;
