@@ -23,14 +23,18 @@
 #include "splashscreen.h"
 
 #include <QApplication>
+#ifdef Q_OS_WIN
 #include <QAudioOutput>
 #include <QMediaPlayer>
+#endif
 #include <QMouseEvent>
 #include <QPainter>
 #include <QScreen>
 #include <QShowEvent>
 #include <QTimer>
 #include <QUrl>
+
+#include <utility>
 
 #include "loadingscreenview.h"
 #include "newinstanceloadingscreenview.h"
@@ -61,6 +65,7 @@ SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore
 
     setSize(m_view->size());
 
+#ifdef Q_OS_WIN
     if (m_playOpeningAudio) {
         m_audioOutput = new QAudioOutput(this);
         m_audioPlayer = new QMediaPlayer(this);
@@ -86,6 +91,7 @@ SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore
             }
         });
     }
+#endif
 
     repaint();
 }
@@ -128,12 +134,16 @@ void SplashScreen::mousePressEvent(QMouseEvent* event)
 
 void SplashScreen::startOpeningAudio()
 {
+#ifdef Q_OS_WIN
     if (!m_playOpeningAudio || !m_audioPlayer || m_openingAudioFinished) {
         return;
     }
 
     m_audioPlayer->setSource(QUrl(QStringLiteral("qrc:/resources/NGUZO_THABITI_intro.mp3")));
     m_audioPlayer->play();
+#else
+    finishOpeningAudio();
+#endif
 }
 
 void SplashScreen::finishOpeningAudio()
@@ -147,9 +157,11 @@ void SplashScreen::finishOpeningAudio()
     if (m_audioLimitTimer) {
         m_audioLimitTimer->stop();
     }
+#ifdef Q_OS_WIN
     if (m_audioPlayer) {
         m_audioPlayer->stop();
     }
+#endif
 
     if (m_audioFinishedCallback) {
         auto callback = std::move(m_audioFinishedCallback);
