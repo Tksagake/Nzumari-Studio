@@ -35,3 +35,19 @@ Both sessions must open the same score file. Measure edits, full-score structura
 ## Upstream attribution and licence
 
 The relay protocol validation and presence validation are adapted from specialith/ploq-server. These files retain the upstream project's AGPL-3.0-only licensing; see LICENSE in this directory. The Studio-side collaboration implementation is adapted from specialith/ploq-app (GPL-3.0-only).
+
+
+## Nzumari Cloud relay mode
+
+The authenticated Cloud relay uses the same measure-edit and full-snapshot protocol, but the WebSocket URL is protected by a short-lived grant. The grant is sent in the WebSocket `Authorization` header and never placed in the URL.
+
+The app reads these environment variables at startup:
+
+- `COLLAB_SERVER=wss://collab.nzumari.vivaceke.co.ke`
+- `COLLAB_ROOM=<64-character session id>`
+- `COLLAB_TOKEN=<short-lived Nzumari Cloud grant>`
+- `COLLAB_NAME=<display name>`
+
+For manual Windows testing, use `launch-cloud-studio.ps1` with the downloaded score file, relay URL, room id and token. The Shared With Me collaboration page provides the current values. Every participant must generate their own grant; the Cloud API verifies that each account has edit permission.
+
+The Cloud relay keeps the current score snapshot and ordered edits for late joiners, and persists the final snapshot through Nzumari Cloud when the last participant leaves. The desktop waits up to 15 seconds for that final Cloud save. A relay process restart can still discard uncommitted in-memory collaboration edits; the last successfully saved Cloud revision remains available.
