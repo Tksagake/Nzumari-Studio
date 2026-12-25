@@ -795,14 +795,14 @@ void CollabSyncService::saveRoomScoreIfLast()
     // Gone meanwhile: no answer will come.
     const QMetaObject::Connection gone = QObject::connect(m_socket.get(), &QWebSocket::disconnected, &loop, &QEventLoop::quit);
     uploadSnapshot(m_lastSeq);
-    timeout.start(3000);
+    timeout.start(15000); // Cloud snapshot persistence can take longer than the local relay's in-memory ack.
     if (m_connected) {
         loop.exec(QEventLoop::ExcludeUserInputEvents);
     }
     QObject::disconnect(gone);
     m_onSnapshotReply = nullptr;
     if (!answered) {
-        LOGW() << "collab: no answer from the server within 3 s; its copy may miss the latest edits";
+        LOGW() << "collab: no answer from the server within 15 s; its Cloud copy may miss the latest edits";
     }
 }
 
