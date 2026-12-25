@@ -2,6 +2,12 @@
 
 This localhost-only development relay tests live collaboration between Nzumari Studio desktop sessions.
 
+## Build Studio
+
+From a configured Nzumari Windows developer shell, run: .\tools\collab-relay\build-studio.ps1
+
+This uses the same CMake install invocation as the repository's Windows CI build. It requires the existing Qt/MSVC/MuseScore dependency setup.
+
 ## Start
 
 1. Install Node.js LTS.
