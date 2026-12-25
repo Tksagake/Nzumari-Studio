@@ -29,6 +29,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QUrl>
+#include <QUrlQuery>
 #include <QWebSocket>
 #ifdef Q_OS_WASM
 #include <QRandomGenerator>
@@ -115,6 +116,7 @@ static QString qaScriptPath(); // below, with startQaScriptOnce
 void CollabSyncService::init()
 {
     m_serverUrl = qEnvironmentVariable("COLLAB_SERVER");
+    m_joinToken = qEnvironmentVariable("COLLAB_TOKEN");
 #ifdef Q_OS_WASM
     // The web editor: the site that served this page (same origin: its cookie signs us in).
     m_serverUrl = QString::fromStdString(emscripten::val::global("location")["origin"].as<std::string>());
@@ -133,8 +135,16 @@ void CollabSyncService::init()
 #endif
 
     m_enabled = true;
-    // Nzumari's first milestone supports the local WebSocket relay only.
-    // Do not route Nzumari sessions into Ploq's separate account/project service.
+    // A Cloud grant is a short-lived bearer credential. It may only travel over
+    // TLS; local unauthenticated testing continues to use the localhost relay.
+    if (!m_joinToken.isEmpty() &&
+        (!m_serverUrl.startsWith("wss://") || m_joinToken.size() > 4096 ||
+         !m_joinToken.contains('.'))) {
+        LOGE() << "collab: cloud join grant requires a valid wss:// relay URL and token";
+        m_enabled = false;
+        return;
+    }
+    // Nzumari does not use Ploq's HTTP account service.
     if (m_serverUrl.startsWith("http://") || m_serverUrl.startsWith("https://")) {
         LOGE() << "collab: HTTP account servers are not enabled in Nzumari Studio";
         m_enabled = false;
@@ -859,8 +869,14 @@ void CollabSyncService::connectToServer()
         url += '/';
     }
     url += QUrl::toPercentEncoding(m_room);
+    QUrl socketUrl(url);
+    if (!m_joinToken.isEmpty()) {
+        QUrlQuery query;
+        query.addQueryItem("token", m_joinToken);
+        socketUrl.setQuery(query);
+    }
     LOGI() << "collab: connecting to " << url;
-    m_socket->open(QUrl(url));
+    m_socket->open(socketUrl);
 }
 
 //! QA only: COLLAB_AUTOBOT=<script.js> runs that autobot script (api.dispatcher,
