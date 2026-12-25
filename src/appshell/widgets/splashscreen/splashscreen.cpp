@@ -27,7 +27,6 @@
 #include <QAudioOutput>
 #include <QMediaPlayer>
 #endif
-#include <QMouseEvent>
 #include <QPainter>
 #include <QScreen>
 #include <QShowEvent>
@@ -96,6 +95,12 @@ SplashScreen::SplashScreen(SplashScreen::SplashScreenType type, bool forNewScore
     repaint();
 }
 
+void SplashScreen::repaint()
+{
+    QWidget::repaint();
+    QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+}
+
 bool SplashScreen::usesOpeningAudio() const
 {
     return m_playOpeningAudio;
@@ -119,17 +124,6 @@ void SplashScreen::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
     startOpeningAudio();
-}
-
-void SplashScreen::mousePressEvent(QMouseEvent* event)
-{
-    if (m_playOpeningAudio && !m_openingAudioFinished) {
-        finishOpeningAudio();
-        event->accept();
-        return;
-    }
-
-    QWidget::mousePressEvent(event);
 }
 
 void SplashScreen::startOpeningAudio()
@@ -187,17 +181,6 @@ void SplashScreen::draw(QPainter* painter)
 {
     if (m_view) {
         m_view->render(painter);
-    }
-
-    if (m_playOpeningAudio && !m_openingAudioFinished) {
-        painter->save();
-        painter->setPen(QColor("#F4F0E6"));
-        QFont font = painter->font();
-        font.setPointSize(8);
-        painter->setFont(font);
-        painter->drawText(rect().adjusted(0, 0, -18, -12), Qt::AlignBottom | Qt::AlignRight,
-                          tr("Click anywhere to skip"));
-        painter->restore();
     }
 }
 

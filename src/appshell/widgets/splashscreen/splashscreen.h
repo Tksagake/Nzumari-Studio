@@ -28,7 +28,6 @@
 #include <functional>
 
 class QAudioOutput;
-class QMouseEvent;
 class QPainter;
 class QShowEvent;
 class QMediaPlayer;
@@ -52,7 +51,6 @@ public:
 
 protected:
     void showEvent(QShowEvent* event) override;
-    void mousePressEvent(QMouseEvent* event) override;
 
 private:
     bool event(QEvent* event) override;
