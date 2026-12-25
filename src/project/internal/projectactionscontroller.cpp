@@ -30,6 +30,7 @@
 #include <QTimer>
 
 #include "async/async.h"
+#include "collab/collabhooks.h" // Flush shared score when closing
 #include "defer.h"
 #include "translation.h"
 
@@ -749,6 +750,7 @@ bool ProjectActionsController::closeOpenedProject(bool goToHome)
     }
 
     if (result) {
+        mu::collab::scoreAboutToClose();
         interactive()->closeAllDialogsSync();
         globalContext()->setCurrentProject(nullptr);
 
