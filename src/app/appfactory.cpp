@@ -233,10 +233,11 @@
 
 #ifdef MUE_BUILD_NOTATION_MODULE
 #include "notation/notationmodule.h"
-#include "collab/collabmodule.h"
 #else
 #include "stubs/notation/notationstubmodule.h"
 #endif
+
+#include "collab/collabmodule.h"
 
 #ifdef MUE_BUILD_NOTATIONSCENE_MODULE
 #include "notationscene/notationscenemodule.h"
