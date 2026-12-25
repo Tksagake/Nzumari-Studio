@@ -1253,10 +1253,8 @@ void CollabSyncService::uploadSnapshot(int baseSeq)
 
 void CollabSyncService::sendStructureChange()
 {
-    if (!m_serverKeepsScores) {
-        LOGW() << "collab: instrument/measure/signature changes only sync through the online server";
-        showToast(ToastKind::Warning, "Not shared",
-                  "Changes to instruments, measures or signatures only sync through the online server.");
+    if (!m_connected) {
+        LOGW() << "collab: structural change could not be sent while disconnected";
         return;
     }
     const project::INotationProjectPtr project = globalContext()->currentProject();
