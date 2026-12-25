@@ -199,6 +199,7 @@ private:
 
     bool m_enabled = false;
     QString m_serverUrl;
+    QString m_joinToken; // short-lived Nzumari Cloud grant for the native relay
     QString m_room;
     QString m_name;
     QString m_color;

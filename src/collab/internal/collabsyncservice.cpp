@@ -115,6 +115,7 @@ static QString qaScriptPath(); // below, with startQaScriptOnce
 void CollabSyncService::init()
 {
     m_serverUrl = qEnvironmentVariable("COLLAB_SERVER");
+    m_joinToken = qEnvironmentVariable("COLLAB_TOKEN");
 #ifdef Q_OS_WASM
     // The web editor: the site that served this page (same origin: its cookie signs us in).
     m_serverUrl = QString::fromStdString(emscripten::val::global("location")["origin"].as<std::string>());
@@ -133,8 +134,16 @@ void CollabSyncService::init()
 #endif
 
     m_enabled = true;
-    // Nzumari's first milestone supports the local WebSocket relay only.
-    // Do not route Nzumari sessions into Ploq's separate account/project service.
+    // A Cloud grant is a short-lived bearer credential. It may only travel over
+    // TLS; local unauthenticated testing continues to use the localhost relay.
+    if (!m_joinToken.isEmpty() &&
+        (!m_serverUrl.startsWith("wss://") || m_joinToken.size() > 4096 ||
+         !m_joinToken.contains('.'))) {
+        LOGE() << "collab: cloud join grant requires a valid wss:// relay URL and token";
+        m_enabled = false;
+        return;
+    }
+    // Nzumari does not use Ploq's HTTP account service.
     if (m_serverUrl.startsWith("http://") || m_serverUrl.startsWith("https://")) {
         LOGE() << "collab: HTTP account servers are not enabled in Nzumari Studio";
         m_enabled = false;
@@ -785,14 +794,14 @@ void CollabSyncService::saveRoomScoreIfLast()
     // Gone meanwhile: no answer will come.
     const QMetaObject::Connection gone = QObject::connect(m_socket.get(), &QWebSocket::disconnected, &loop, &QEventLoop::quit);
     uploadSnapshot(m_lastSeq);
-    timeout.start(3000);
+    timeout.start(15000); // Cloud snapshot persistence can take longer than the local relay's in-memory ack.
     if (m_connected) {
         loop.exec(QEventLoop::ExcludeUserInputEvents);
     }
     QObject::disconnect(gone);
     m_onSnapshotReply = nullptr;
     if (!answered) {
-        LOGW() << "collab: no answer from the server within 3 s; its copy may miss the latest edits";
+        LOGW() << "collab: no answer from the server within 15 s; its Cloud copy may miss the latest edits";
     }
 }
 
@@ -860,6 +869,14 @@ void CollabSyncService::connectToServer()
     }
     url += QUrl::toPercentEncoding(m_room);
     LOGI() << "collab: connecting to " << url;
+    if (!m_joinToken.isEmpty()) {
+        // Keep the short-lived grant out of the URL so reverse-proxy access logs
+        // cannot record it.
+        QNetworkRequest request { QUrl(url) };
+        request.setRawHeader("Authorization", "Bearer " + m_joinToken.toUtf8());
+        m_socket->open(request);
+        return;
+    }
     m_socket->open(QUrl(url));
 }
 
